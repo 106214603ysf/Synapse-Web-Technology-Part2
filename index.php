@@ -5,13 +5,27 @@ $credits = 'Credits: hero photo by <a
                 href="https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/">Gustavo Fring on Pexels</a>;
             logo created by Abrar Salahuddin using GIMP. ChatGPT was used as a supporting tool
             for code review and styling. The student team reviewed and tested all work.';
+            require_once "settings.php";
+
+$jobs = [];
+$total = 0;
+if ($conn) {
+    $result = mysqli_query($conn, "SELECT job_ref, title, employment, location, closing_date FROM jobs ORDER BY employment, title");
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $jobs[$row['employment']][] = $row;
+            $total++;
+        }
+    }
+    mysqli_close($conn);
+}
 ?>
 <!DOCTYPE html>
 <!--
 filename: index.php
 author: Abrar Salahuddin
 created: October 2026
-last modified: 1 Nov 2026
+last modified: 29 Nov 2026
 description: Home page for Synapse Digital Health (G01) - company intro, job search box and vacancies table
 sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (free licence): https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/. Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code review and styling suggestions; the team reviewed and tested all work.
 -->
@@ -29,7 +43,7 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- Internal CSS: page-specific tweaks that only apply to the home page -->
     <style>
@@ -94,7 +108,7 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
             <li>Accessible Design</li>
         </ul>
 
-        <!-- Job search: GET form sends the keyword to jobs.php (static site, no JavaScript) -->
+        <!-- Job search: GET form sends the keyword (q) to jobs.php -->
         <section aria-labelledby="search-heading">
             <h2 id="search-heading">Find a Job</h2>
             <div class="inner">
@@ -120,35 +134,41 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
                     <table>
                         <caption>Open Positions at Synapse</caption>
                         <thead>
-                            <tr>
-                                <th scope="col" rowspan="2">Team</th>
-                                <th scope="colgroup" colspan="2">Position Details</th>
-                                <th scope="col" rowspan="2">Openings</th>
-                            </tr>
-                            <tr>
-                                <th scope="col">Position</th>
-                                <th scope="col">Work Type</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="rowgroup" rowspan="2">Patient Platforms</th>
-                                <td>Front-End Web Developer (FE001)</td>
-                                <td>Full-time</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td>UX Designer – Patient Experience (UX002)</td>
-                                <td>Full-time</td>
-                                <td>1</td>
-                            </tr>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <th scope="row" colspan="3">Total Openings</th>
-                                <td>2</td>
-                            </tr>
-                        </tfoot>
+    <tr>
+        <th scope="col" rowspan="2">Work Type</th>
+        <th scope="colgroup" colspan="3">Position Details</th>
+        <th scope="col" rowspan="2">Closing Date</th>
+    </tr>
+    <tr>
+        <th scope="col">Reference</th>
+        <th scope="col">Position</th>
+        <th scope="col">Location</th>
+    </tr>
+</thead>
+<tbody>
+<?php if (empty($jobs)): ?>
+    <tr><td colspan="5">No vacancies are available right now.</td></tr>
+<?php endif; ?>
+<?php foreach ($jobs as $type => $rows): ?>
+    <?php foreach ($rows as $i => $job): ?>
+    <tr>
+        <?php if ($i === 0): ?>
+        <th scope="rowgroup" rowspan="<?= count($rows) ?>"><?= htmlspecialchars($type) ?></th>
+        <?php endif; ?>
+        <td><?= htmlspecialchars($job['job_ref']) ?></td>
+        <td><?= htmlspecialchars($job['title']) ?></td>
+        <td><?= htmlspecialchars($job['location']) ?></td>
+        <td><?= htmlspecialchars(date('j M Y', strtotime($job['closing_date']))) ?></td>
+    </tr>
+    <?php endforeach; ?>
+<?php endforeach; ?>
+</tbody>
+<tfoot>
+    <tr>
+        <th scope="row" colspan="4">Total Vacancies</th>
+        <td><?= $total ?></td>
+    </tr>
+</tfoot>
                     </table>
                 </div>
                 <p>Read the full descriptions for the <a href="jobs.php#frontend">Front-End Web Developer</a>
