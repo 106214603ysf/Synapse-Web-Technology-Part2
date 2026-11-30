@@ -84,10 +84,10 @@ if (!$conn) {
     $stmt->close();
 
     // Job references for the filter dropdown
-    $r = mysqli_query($conn, "SELECT DISTINCT ref_number FROM jobs ORDER BY ref_number");
+    $r = mysqli_query($conn, "SELECT DISTINCT job_ref FROM jobs ORDER BY job_ref");
     if ($r) {
         while ($row = mysqli_fetch_assoc($r)) {
-            $refs[] = $row["ref_number"];
+            $refs[] = $row["job_ref"];
         }
     }
 }
