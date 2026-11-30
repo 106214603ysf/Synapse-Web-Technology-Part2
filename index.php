@@ -108,7 +108,7 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
             <li>Accessible Design</li>
         </ul>
 
-        <!-- Job search: GET form sends the keyword (q) to jobs.php -->
+        <!-- Job search: GET form sends the keyword (search) to jobs.php -->
         <section aria-labelledby="search-heading">
             <h2 id="search-heading">Find a Job</h2>
             <div class="inner">
@@ -118,7 +118,7 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
                 <form action="jobs.php" method="get" role="search">
                     <label for="job-search">Job title or keyword</label>
                     <div class="search-row">
-                        <input type="search" id="job-search" name="q" placeholder="For example: developer" required>
+                        <input type="search" id="job-search" name="search" placeholder="For example: developer" required>
                         <button type="submit">Search Jobs</button>
                     </div>
                 </form>
