@@ -112,10 +112,9 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
         <section aria-labelledby="search-heading">
             <h2 id="search-heading">Find a Job</h2>
             <div class="inner">
-                <p>Enter a job keyword, then continue to the Jobs page
-                    to review our open positions.</p>
+                <p>Enter a job keyword to see matching open positions on the search page.</p>
 
-                <form action="jobs.php" method="get" role="search">
+                <form action="search.php" method="get" role="search">
                     <label for="job-search">Job title or keyword</label>
                     <div class="search-row">
                         <input type="search" id="job-search" name="search" placeholder="For example: developer" required>
