@@ -3,8 +3,8 @@
 filename: jobs.php
 author: Youssof Hussein
 created: October 2026
-last modified: 28 Nov 2026
-description: Job listings (loaded from the jobs table) for Synapse Digital Health, with a working search bar and an inclusion statement aside
+last modified: 5 Dec 2026
+description: Job listings (loaded from the jobs table) for Synapse Digital Health, with an inclusion statement aside
 sources: Logo created by Abrar Salahuddin using GIMP. Job content written by the team. ChatGPT was used for code review and styling suggestions; the team reviewed and tested all work.
 */
 
@@ -16,9 +16,6 @@ function lines_to_array($text) {
     return array_filter(array_map('trim', $items), 'strlen');
 }
 
-// ---------- Search (GET, so results can be bookmarked) ----------
-$search = trim($_GET["search"] ?? "");
-
 $jobs    = [];
 $closing = "";
 $error   = "";
@@ -26,19 +23,7 @@ $error   = "";
 if (!$conn) {
     $error = "Sorry, job listings are unavailable right now. Please try again later.";
 } else {
-    if ($search !== "") {
-        $like = "%" . $search . "%";
-        $stmt = $conn->prepare(
-            "SELECT * FROM jobs
-             WHERE title LIKE ? OR job_ref LIKE ? OR description LIKE ?
-                OR responsibilities LIKE ? OR essential LIKE ? OR preferable LIKE ?
-             ORDER BY job_ref");
-        $stmt->bind_param("ssssss", $like, $like, $like, $like, $like, $like);
-        $stmt->execute();
-        $result = $stmt->get_result();
-    } else {
-        $result = mysqli_query($conn, "SELECT * FROM jobs ORDER BY job_ref");
-    }
+    $result = mysqli_query($conn, "SELECT * FROM jobs ORDER BY job_ref");
 
     if ($result) {
         while ($row = mysqli_fetch_assoc($result)) {
@@ -47,7 +32,7 @@ if (!$conn) {
         mysqli_free_result($result);
     }
 
-    // Earliest closing date across ALL jobs (not affected by the search)
+    // Earliest closing date across ALL jobs
     $c = mysqli_query($conn, "SELECT MIN(closing_date) AS c FROM jobs");
     if ($c && ($crow = mysqli_fetch_assoc($c)) && $crow["c"]) {
         $closing = date("j F Y", strtotime($crow["c"]));
@@ -85,7 +70,7 @@ $credits = "";
             border-bottom: 2px solid #20c9f3;
         }
 
-        * {
+        body {
             font-family: "Inter", sans-serif;
         }
     </style>
@@ -99,7 +84,7 @@ $credits = "";
 
     <main id="main-content">
 
-        <!-- Overview section: why work here, closing date, search, jump links, inclusion aside -->
+        <!-- Overview section: why work here, closing date, jump links, inclusion aside -->
         <section aria-labelledby="vacancies-heading">
             <h2 id="vacancies-heading">Job Vacancies</h2>
             <div class="inner">
@@ -127,18 +112,6 @@ $credits = "";
                     </p>
                 <?php } ?>
 
-                <!-- Search form -->
-                <form method="get" action="jobs.php" role="search">
-                    <p><label for="search">Search jobs</label>
-                       <input type="search" id="search" name="search"
-                              placeholder="e.g. developer, FE001, Figma"
-                              value="<?php echo htmlspecialchars($search); ?>">
-                       <input type="submit" value="Search">
-                       <?php if ($search !== "") { ?>
-                           <a href="jobs.php">Clear search</a>
-                       <?php } ?></p>
-                </form>
-
                 <?php if ($error != "") { ?>
                     <p role="alert"><strong><?php echo htmlspecialchars($error); ?></strong></p>
                 <?php } ?>
@@ -160,13 +133,9 @@ $credits = "";
 
         <?php if (empty($jobs) && $error == "") { ?>
             <section aria-labelledby="none-heading">
-                <h2 id="none-heading"><?php echo ($search !== "") ? "No matching jobs" : "No vacancies right now"; ?></h2>
+                <h2 id="none-heading">No vacancies right now</h2>
                 <div class="inner">
-                    <?php if ($search !== "") { ?>
-                        <p>No jobs matched &ldquo;<?php echo htmlspecialchars($search); ?>&rdquo;. Try a different keyword.</p>
-                    <?php } else { ?>
-                        <p>There are no open positions at the moment. Please check back soon.</p>
-                    <?php } ?>
+                    <p>There are no open positions at the moment. Please check back soon.</p>
                 </div>
             </section>
         <?php } ?>
