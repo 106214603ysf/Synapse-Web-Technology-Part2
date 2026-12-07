@@ -132,6 +132,7 @@ $credits = "";
                                     <?php echo htmlspecialchars($job['title']); ?>
                                     (<?php echo htmlspecialchars($job['job_ref']); ?>)
                                 </a>
+                                <br><?php echo htmlspecialchars($job['description']); ?>
                             </li>
                         <?php } ?>
                     </ul>
