@@ -170,8 +170,8 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
 </tfoot>
                     </table>
                 </div>
-                <p>Read the full descriptions for the <a href="jobs.php#frontend">Front-End Web Developer</a>
-                    and <a href="jobs.php#ux">UX Designer</a> roles and use the reference number when applying.</p>
+                <p>Read the full descriptions for the <a href="jobs.php#fe001">Front-End Web Developer</a>
+                    and <a href="jobs.php#ux002">UX Designer</a> roles and use the reference number when applying.</p>
             </div>
         </section>
 

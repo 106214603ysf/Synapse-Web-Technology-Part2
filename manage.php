@@ -243,8 +243,7 @@ $credits = "";
                                         </select>
                                         <input type="submit" value="Update">
                                     </form>
-                                    <form method="post" action="delete_eoi.php"
-                                          onsubmit="return confirm('Delete this application?');">
+                                    <form method="post" action="delete_eoi.php">
                                         <input type="hidden" name="EOInumber" value="<?php echo (int)$e["EOInumber"]; ?>">
                                         <input type="submit" value="Delete">
                                     </form>
