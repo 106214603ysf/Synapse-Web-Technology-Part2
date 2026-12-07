@@ -67,7 +67,7 @@ $credits = "";
     <meta name="keywords" content="Synapse, search jobs, front-end web developer, UX designer, healthcare technology, Melbourne">
     <meta name="author" content="Synapse group, COS10026">
     <title>Search Jobs | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">

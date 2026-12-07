@@ -15,7 +15,7 @@ Built for COS10026 Web Technology Project, Applied Web Project - Part 1 (Study P
 | `jobs.html` | Job descriptions (FE001, UX002) and inclusion statement | Youssof Hussein |
 | `apply.html` | Job application form with HTML5 validation | Amani Aly |
 | `about.html` | Group details, contributions, quotes, group photo, fun facts | Abdullah Maithalouni |
-| `styles.css` | Shared external stylesheet (responsive, accessible) | Whole team |
+| `styles/style.css` | Shared external stylesheet (responsive, accessible) | Whole team |
 
 ## Technologies
 HTML5 and CSS3 only (no JavaScript, no Bootstrap). Deployed with GitHub Pages. Project managed in Jira (Scrum).
@@ -26,7 +26,7 @@ index.html
 jobs.html
 apply.html
 about.html
-styles.css
+styles/style.css
 images/
     Synapse-logo.png
     hero-photo.jpg

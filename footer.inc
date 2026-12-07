@@ -5,8 +5,7 @@
 
         <p>
             <a href="https://synapse2026.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog">Jira</a> |
-            <a href="https://github.com/106214603ysf/Synpase-Web-Technology-Project">GitHub Repository</a> |
-            <a href="https://106214603ysf.github.io/Synpase-Web-Technology-Project/">Live Site</a> |
+            <a href="https://github.com/106214603ysf/Synapse-Web-Technology-Part2">GitHub Repository</a> |
             <a href="mailto:info@synapse-health.com">Email</a>
         </p>
 

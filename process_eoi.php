@@ -154,7 +154,7 @@ $credits = 'Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT was us
     <meta name="description" content="Application result for Synapse Digital Health.">
     <meta name="author" content="Synapse group, COS10026">
     <title>Application Result | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">

@@ -40,7 +40,7 @@ sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (f
         content="Synapse, digital health, careers, patient platforms, appointment booking, front-end developer, UX designer">
     <meta name="author" content="Synapse group, COS10026">
     <title>Home | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">

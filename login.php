@@ -38,7 +38,7 @@ $credits = "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Staff login for Synapse HR managers.">
     <title>Staff Login | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

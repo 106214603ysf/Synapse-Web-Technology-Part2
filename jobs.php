@@ -54,7 +54,7 @@ $credits = "";
     <meta name="keywords" content="Synapse, jobs, front-end web developer, UX designer, healthcare technology, Melbourne">
     <meta name="author" content="Synapse group, COS10026">
     <title>Jobs | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -105,6 +105,14 @@ $credits = "";
                 <p>Synapse builds patient platforms, appointment systems
                     and health information websites. Our Melbourne team
                     supports hybrid work, mentoring and training.</p>
+
+                <form action="search.php" method="get" role="search">
+                    <label for="job-search">Search jobs</label>
+                    <div class="search-row">
+                        <input type="search" id="job-search" name="search" placeholder="For example: developer, FE001, Figma">
+                        <button type="submit">Search Jobs</button>
+                    </div>
+                </form>
 
                 <?php if ($closing != "") { ?>
                     <p style="border-left:4px solid #20c9f3; padding:10px;">

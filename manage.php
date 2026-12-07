@@ -115,7 +115,7 @@ $credits = "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Manager page for viewing and managing expressions of interest.">
     <title>Manage Applications | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -174,6 +174,16 @@ $credits = "";
                     </select></p>
 
                     <p><input type="submit" value="Apply"> <a href="manage.php">Reset</a></p>
+                </form>
+
+                <form method="post" action="delete_eoi.php">
+                    <p><label for="delete_ref">Delete all applications for job</label>
+                    <select id="delete_ref" name="job_ref">
+                        <?php foreach ($refs as $ref): ?>
+                            <option value="<?php echo htmlspecialchars($ref); ?>"><?php echo htmlspecialchars($ref); ?></option>
+                        <?php endforeach; ?>
+                    </select></p>
+                    <p><input type="submit" value="Delete all"></p>
                 </form>
             </div>
         </section>
