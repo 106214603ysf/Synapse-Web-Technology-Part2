@@ -40,39 +40,13 @@ body {
     min-height: 100vh;
     font: 1rem/1.6 "Segoe UI", Arial, sans-serif; /* rem so text scales with user settings; sans-serif, 1.6 line height */
     color: var(--text);
-    /* Background graphic made only with CSS gradients (no image file) */
+    /* Background graphic: animated wave image (AI assisted) over CSS gradients */
     background:
+        url("images/waves.svg") center bottom / 100% 40vh no-repeat,
         radial-gradient(ellipse at 90% 45%, #075c96 0%, transparent 45%),
         radial-gradient(ellipse at 5% 85%, #064b79 0%, transparent 40%),
         linear-gradient(145deg, #020d18, #03182b 60%, #020d18);
     background-attachment: fixed;
-}
-
-/* Background graphic: two blue wave shapes drawn with pseudo-elements, kept behind content */
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    left: -10%;
-    width: 120%;
-    height: 45%;
-    border-radius: 50%;
-    pointer-events: none; /* waves never block clicks */
-    z-index: -1;
-}
-
-body::before {
-    bottom: 8%;
-    background: linear-gradient(110deg, transparent 5%, #053b67 35%, #0874a9 65%, #031d39 95%);
-    transform: rotate(-9deg);
-    opacity: 0.8;
-}
-
-body::after {
-    bottom: -20%;
-    background: linear-gradient(100deg, #02192d, #07588c 45%, #031a31 90%);
-    transform: rotate(8deg);
-    opacity: 0.9;
 }
 
 /* ID selector: skip-link target and job anchors do not sit tight against the top edge */
