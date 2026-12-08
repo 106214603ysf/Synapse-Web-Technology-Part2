@@ -3,91 +3,76 @@
 filename: delete_eoi.php
 author: Abrar Salahuddin
 created: November 2026
-description: Deletes one EOI record, or all EOI records for a job reference. Manager only. Accepts POST requests from manage.php.
+last modified: December 2026
+description: Deletes all EOIs for one job reference (the manager must tick the confirm box first), or one
+             single EOI. Then goes back to manage.php with a message. Manager only, and only works when
+             sent from a form on manage.php.
+sources: ChatGPT and Claude were used for code review and simplifying; the team reviewed and tested all work.
 */
 
 session_start();
 
-// Access control: only logged-in managers
+// Only a logged-in manager can delete
 if (!isset($_SESSION["username"])) {
     header("Location: login.php");
     exit();
 }
 
-// Cannot be opened directly: anything other than a POST goes back to the manage page
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+// Cannot be opened directly: it must be sent from a form on manage.php
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: manage.php");
     exit();
 }
 
-require_once "settings.php";   // provides $conn
+require_once "settings.php";  // database connection ($conn)
 
-$id      = filter_var($_POST["EOInumber"] ?? "", FILTER_VALIDATE_INT);
 $job_ref = trim($_POST["job_ref"] ?? "");
-
-$message = "";
-$ok = false;
+$eoi_number = (int) ($_POST["eoi_number"] ?? 0);
 
 if (!$conn) {
-    $message = "Cannot connect to the database.";
-} elseif (preg_match("/^[A-Za-z0-9]{5}$/", $job_ref)) {
-    $stmt = $conn->prepare("DELETE FROM eoi WHERE job_ref = ?");
-    $stmt->bind_param("s", $job_ref);
-    if ($stmt->execute()) {
-        $ok = true;
-        $message = $stmt->affected_rows . " application(s) for " . $job_ref . " were deleted.";
+    $_SESSION["message"] = "Cannot connect to the database. Please try again later.";
+    $_SESSION["message_type"] = "error";
+
+} elseif ($job_ref != "") {
+    // Delete ALL EOIs for a job reference (from the "Delete Applications by Job" form)
+    if (!preg_match("/^[A-Za-z0-9]{5}$/", $job_ref)) {
+        $_SESSION["message"] = "That job reference is not valid.";
+        $_SESSION["message_type"] = "error";
+    } elseif (($_POST["confirm"] ?? "") != "yes") {
+        $_SESSION["message"] = "Nothing was deleted. Tick the confirm box to delete all applications for $job_ref.";
+        $_SESSION["message_type"] = "error";
     } else {
-        $message = "The delete failed. Please try again.";
+        $stmt = mysqli_prepare($conn, "DELETE FROM eoi WHERE job_ref = ?");
+        mysqli_stmt_bind_param($stmt, "s", $job_ref);
+        mysqli_stmt_execute($stmt);
+        $deleted = mysqli_stmt_affected_rows($stmt);
+        mysqli_stmt_close($stmt);
+        $_SESSION["message"] = "$deleted application(s) for $job_ref were deleted.";
     }
-    $stmt->close();
-} elseif ($id !== false && $id >= 1) {
-    $stmt = $conn->prepare("DELETE FROM eoi WHERE EOInumber = ?");
-    $stmt->bind_param("i", $id);
-    if ($stmt->execute()) {
-        if ($stmt->affected_rows > 0) {
-            $ok = true;
-            $message = "EOI #" . $id . " was deleted.";
-        } else {
-            $message = "No record deleted. EOI #" . $id . " does not exist.";
-        }
+
+} elseif ($eoi_number > 0) {
+    // Delete ONE EOI (from the Delete button in the table)
+    $stmt = mysqli_prepare($conn, "DELETE FROM eoi WHERE EOInumber = ?");
+    mysqli_stmt_bind_param($stmt, "i", $eoi_number);
+    mysqli_stmt_execute($stmt);
+    if (mysqli_stmt_affected_rows($stmt) > 0) {
+        $_SESSION["message"] = "EOI $eoi_number was deleted.";
     } else {
-        $message = "The delete failed. Please try again.";
+        $_SESSION["message"] = "EOI $eoi_number does not exist.";
+        $_SESSION["message_type"] = "error";
     }
-    $stmt->close();
+    mysqli_stmt_close($stmt);
+
 } else {
-    $message = "Invalid request: no valid job reference or EOI number was given.";
+    $_SESSION["message"] = "That request was not valid. Please try again.";
+    $_SESSION["message_type"] = "error";
 }
 
-// Variables used by header.inc / footer.inc
-$page    = "manage";
-$heading = "Delete Application";
-$credits = "";
+if ($conn) {
+    mysqli_close($conn);
+}
+
+// Back to the manage page, which shows the message
+header("Location: manage.php");
+exit();
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Result of deleting an EOI record.">
-    <title>Delete Application | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css">
-</head>
-<body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <?php include "header.inc"; ?>
-
-    <main id="main-content">
-        <section aria-labelledby="result-heading">
-            <h2 id="result-heading">Delete Result</h2>
-            <div class="inner">
-                <p role="<?php echo $ok ? 'status' : 'alert'; ?>">
-                    <strong><?php echo htmlspecialchars($message); ?></strong>
-                </p>
-                <p><a class="button-link" href="manage.php">Back to Manage Applications</a></p>
-            </div>
-        </section>
-    </main>
-
-    <?php include "footer.inc"; ?>
-</body>
-</html>
