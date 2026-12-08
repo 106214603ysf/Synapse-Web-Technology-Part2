@@ -456,6 +456,11 @@ footer p {
     margin: 8px 0;
 }
 
+.social a {
+    color: var(--cyan);
+    font-weight: bold;
+}
+
 /* ---------- Accessibility ---------- */
 /* Skip link: hidden off-screen until a keyboard user tabs to it */
 .skip-link {

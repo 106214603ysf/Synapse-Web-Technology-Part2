@@ -14,6 +14,8 @@
 
         <p>&copy; 2026 Synapse Digital Health</p>
         <small><?php echo $credits; ?></small>
+        <p class="social">Visit us on our social media:
+            <a href="https://www.instagram.com/synapsedigitalhealth/">Instagram @synapsedigitalhealth</a></p>
     </footer>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
