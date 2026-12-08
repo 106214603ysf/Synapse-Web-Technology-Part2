@@ -6,7 +6,7 @@ created: December 2026
 last modified: December 2026
 description: Job search page. Looks the keyword up in the jobs table (title, reference, description) and
              in job_list_items (responsibilities and requirements), and shows the matching jobs.
-sources: ChatGPT and Claude were used for code review and simplifying; the team reviewed and tested all work.
+sources: ChatGPT was used as a helping tool; The team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site
@@ -61,7 +61,8 @@ $credits = "";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Search open roles at Synapse Digital Health by keyword, title, reference number or skill.">
+    <meta name="description"
+        content="Search open roles at Synapse Digital Health by keyword, title, reference number or skill.">
     <meta name="keywords" content="Synapse, search jobs, front-end web developer, UX designer, healthcare technology">
     <meta name="author" content="Synapse group, COS10026">
     <title>Search Jobs | Synapse Digital Health</title>
@@ -84,7 +85,8 @@ $credits = "";
                 <form action="search.php" method="get" role="search">
                     <label for="job-search">Search by title, reference number or skill</label>
                     <div class="search-row">
-                        <input type="search" id="job-search" name="search" placeholder="For example: developer, FE001, Figma"
+                        <input type="search" id="job-search" name="search"
+                            placeholder="For example: developer, FE001, Figma"
                             value="<?php echo htmlspecialchars($search); ?>">
                         <button type="submit">Search Jobs</button>
                     </div>
@@ -103,19 +105,26 @@ $credits = "";
                 <?php } else { ?>
                     <p role="status"><strong><?php echo count($jobs); ?></strong> matching
                         <?php echo (count($jobs) == 1) ? "job" : "jobs"; ?> for “<?php echo htmlspecialchars($search); ?>”.
-                        <a href="jobs.php">View all jobs</a></p>
+                        <a href="jobs.php">View all jobs</a>
+                    </p>
 
                     <!-- One card per matching job -->
                     <ul class="job-cards">
                         <?php foreach ($jobs as $job) { ?>
                             <li class="job-card">
                                 <h3><?php echo htmlspecialchars($job["title"]); ?></h3>
-                                <p class="job-meta"><span class="job-ref"><?php echo htmlspecialchars($job["job_ref"]); ?></span> ·
-                                    <?php echo htmlspecialchars($job["location"]); ?> · <?php echo htmlspecialchars($job["employment"]); ?></p>
+                                <p class="job-meta"><span
+                                        class="job-ref"><?php echo htmlspecialchars($job["job_ref"]); ?></span> ·
+                                    <?php echo htmlspecialchars($job["location"]); ?> ·
+                                    <?php echo htmlspecialchars($job["employment"]); ?>
+                                </p>
                                 <p><?php echo htmlspecialchars($job["description"]); ?></p>
-                                <p>$<?php echo number_format($job["salary_min"]); ?>–$<?php echo number_format($job["salary_max"]); ?> plus superannuation</p>
-                                <p><a href="jobs.php#<?php echo strtolower($job["job_ref"]); ?>">Read the full description</a></p>
-                                <a class="button-link" href="apply.php?job=<?php echo urlencode($job["job_ref"]); ?>">Apply for <?php echo htmlspecialchars($job["job_ref"]); ?></a>
+                                <p>$<?php echo number_format($job["salary_min"]); ?>–$<?php echo number_format($job["salary_max"]); ?>
+                                    plus superannuation</p>
+                                <p><a href="jobs.php#<?php echo strtolower($job["job_ref"]); ?>">Read the full description</a>
+                                </p>
+                                <a class="button-link" href="apply.php?job=<?php echo urlencode($job["job_ref"]); ?>">Apply for
+                                    <?php echo htmlspecialchars($job["job_ref"]); ?></a>
                             </li>
                         <?php } ?>
                     </ul>

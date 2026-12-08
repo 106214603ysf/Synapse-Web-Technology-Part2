@@ -8,7 +8,7 @@ description: Home page for Synapse Digital Health (G01): company introduction, j
              vacancies table that is loaded from the jobs table in the database.
 sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (free licence):
          https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/. Logo created by Abrar Salahuddin
-         using GIMP. ChatGPT and Claude were used for code review and simplifying; the team reviewed and tested all work.
+         using GIMP. ChatGPT was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site
@@ -42,8 +42,10 @@ $credits = 'Credits: hero photo by <a href="https://www.pexels.com/photo/close-u
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Careers at Synapse Digital Health - build patient platforms, appointment booking and health information websites.">
-    <meta name="keywords" content="Synapse, digital health, careers, patient platforms, appointment booking, front-end developer, UX designer">
+    <meta name="description"
+        content="Careers at Synapse Digital Health - build patient platforms, appointment booking and health information websites.">
+    <meta name="keywords"
+        content="Synapse, digital health, careers, patient platforms, appointment booking, front-end developer, UX designer">
     <meta name="author" content="Synapse group, COS10026">
     <title>Home | Synapse Digital Health</title>
     <link rel="stylesheet" href="styles/style.css?v=3">
@@ -95,7 +97,8 @@ $credits = 'Credits: hero photo by <a href="https://www.pexels.com/photo/close-u
 
                 <figure>
                     <img src="images/hero-photo.jpg"
-                        alt="Healthcare worker in a mask and gloves writing beside a computer keyboard" width="480" height="320">
+                        alt="Healthcare worker in a mask and gloves writing beside a computer keyboard" width="480"
+                        height="320">
                     <figcaption>Technology designed around patients.</figcaption>
                 </figure>
             </div>
@@ -155,10 +158,13 @@ $credits = 'Credits: hero photo by <a href="https://www.pexels.com/photo/close-u
                                     <tr>
                                         <?php if ($i == 0) { ?>
                                             <!-- The work type cell spans every job of that type -->
-                                            <th scope="rowgroup" rowspan="<?php echo count($jobs); ?>"><?php echo htmlspecialchars($type); ?></th>
+                                            <th scope="rowgroup" rowspan="<?php echo count($jobs); ?>">
+                                                <?php echo htmlspecialchars($type); ?></th>
                                         <?php } ?>
                                         <td><?php echo htmlspecialchars($job["job_ref"]); ?></td>
-                                        <td><a href="jobs.php#<?php echo strtolower($job["job_ref"]); ?>"><?php echo htmlspecialchars($job["title"]); ?></a></td>
+                                        <td><a
+                                                href="jobs.php#<?php echo strtolower($job["job_ref"]); ?>"><?php echo htmlspecialchars($job["title"]); ?></a>
+                                        </td>
                                         <td><?php echo htmlspecialchars($job["location"]); ?></td>
                                         <td><?php echo date("j M Y", strtotime($job["closing_date"])); ?></td>
                                     </tr>

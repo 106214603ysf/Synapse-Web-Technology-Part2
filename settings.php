@@ -6,9 +6,9 @@ description: Database settings used by every page that needs the database.
              No password is set, as the assignment requires.
 */
 
-$host   = "localhost";
-$user   = "root";
-$pwd    = "";
+$host = "localhost";
+$user = "root";
+$pwd = "";
 $sql_db = "synapse_db";
 
 // Turn off PHP's automatic database errors so each page can show its own friendly message

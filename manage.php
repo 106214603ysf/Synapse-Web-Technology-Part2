@@ -7,7 +7,7 @@ last modified: December 2026
 description: HR manager page (login required). Lets the manager list all EOIs, list them by job reference,
              by first name, last name or both, and by status, choose a sort field, change an EOI's status
              and delete all EOIs for a job reference.
-sources: ChatGPT and Claude were used for code review and the page design; the team reviewed and tested all work.
+sources: ChatGPT was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();
@@ -28,18 +28,18 @@ function safe($value)
 
 // Each skill column in the eoi table and the name to show for it
 $skill_names = [
-    "skill_html5"         => "HTML5",
-    "skill_css3"          => "CSS3",
+    "skill_html5" => "HTML5",
+    "skill_css3" => "CSS3",
     "skill_accessibility" => "Accessibility",
-    "skill_healthcare"    => "Healthcare Technology",
-    "skill_uiux"          => "UI/UX Design"
+    "skill_healthcare" => "Healthcare Technology",
+    "skill_uiux" => "UI/UX Design"
 ];
 
 // ---------- 1. Read the search options (all optional) ----------
-$job_ref    = trim($_GET["job_ref"] ?? "");
+$job_ref = trim($_GET["job_ref"] ?? "");
 $first_name = trim($_GET["first_name"] ?? "");
-$last_name  = trim($_GET["last_name"] ?? "");
-$status     = trim($_GET["status"] ?? "");
+$last_name = trim($_GET["last_name"] ?? "");
+$status = trim($_GET["status"] ?? "");
 
 $statuses = ["New", "Current", "Final"];
 if (!in_array($status, $statuses)) {
@@ -49,13 +49,13 @@ if (!in_array($status, $statuses)) {
 // Columns the manager can sort by. Only names from this list are allowed, because a column name
 // cannot be sent as a ? in a prepared statement.
 $sort_options = [
-    "EOInumber"  => "EOI number",
-    "job_ref"    => "Job reference",
+    "EOInumber" => "EOI number",
+    "job_ref" => "Job reference",
     "first_name" => "First name",
-    "last_name"  => "Last name",
-    "dob"        => "Date of birth",
-    "state"      => "State",
-    "status"     => "Status"
+    "last_name" => "Last name",
+    "dob" => "Date of birth",
+    "state" => "State",
+    "status" => "Status"
 ];
 $sort = $_GET["sort"] ?? "EOInumber";
 if (!array_key_exists($sort, $sort_options)) {
@@ -174,7 +174,8 @@ $credits = "";
             </div>
             <div class="inner">
                 <?php if ($message != "") { ?>
-                    <p class="alert alert-<?php echo ($message_type == "error") ? "error" : "success"; ?>" role="status"><?php echo safe($message); ?></p>
+                    <p class="alert alert-<?php echo ($message_type == "error") ? "error" : "success"; ?>" role="status">
+                        <?php echo safe($message); ?></p>
                 <?php } ?>
                 <?php if ($error != "") { ?>
                     <p class="alert alert-error" role="alert"><?php echo $error; ?></p>
@@ -200,13 +201,16 @@ $credits = "";
                             <select id="job_ref" name="job_ref">
                                 <option value="">All jobs</option>
                                 <?php foreach ($job_refs as $ref) { ?>
-                                    <option value="<?php echo safe($ref); ?>" <?php if ($job_ref == $ref) echo "selected"; ?>><?php echo safe($ref); ?></option>
+                                    <option value="<?php echo safe($ref); ?>" <?php if ($job_ref == $ref)
+                                           echo "selected"; ?>>
+                                        <?php echo safe($ref); ?></option>
                                 <?php } ?>
                             </select>
                         </div>
                         <div>
                             <label for="first_name">First name</label>
-                            <input type="text" id="first_name" name="first_name" value="<?php echo safe($first_name); ?>">
+                            <input type="text" id="first_name" name="first_name"
+                                value="<?php echo safe($first_name); ?>">
                         </div>
                         <div>
                             <label for="last_name">Last name</label>
@@ -217,7 +221,9 @@ $credits = "";
                             <select id="status" name="status">
                                 <option value="">All statuses</option>
                                 <?php foreach ($statuses as $s) { ?>
-                                    <option value="<?php echo $s; ?>" <?php if ($status == $s) echo "selected"; ?>><?php echo $s; ?></option>
+                                    <option value="<?php echo $s; ?>" <?php if ($status == $s)
+                                           echo "selected"; ?>>
+                                        <?php echo $s; ?></option>
                                 <?php } ?>
                             </select>
                         </div>
@@ -225,15 +231,21 @@ $credits = "";
                             <label for="sort">Sort by</label>
                             <select id="sort" name="sort">
                                 <?php foreach ($sort_options as $column => $label) { ?>
-                                    <option value="<?php echo $column; ?>" <?php if ($sort == $column) echo "selected"; ?>><?php echo $label; ?></option>
+                                    <option value="<?php echo $column; ?>" <?php if ($sort == $column)
+                                           echo "selected"; ?>>
+                                        <?php echo $label; ?></option>
                                 <?php } ?>
                             </select>
                         </div>
                         <div>
                             <label for="order">Order</label>
                             <select id="order" name="order">
-                                <option value="ASC" <?php if ($order == "ASC") echo "selected"; ?>>A to Z / lowest first</option>
-                                <option value="DESC" <?php if ($order == "DESC") echo "selected"; ?>>Z to A / highest first</option>
+                                <option value="ASC" <?php if ($order == "ASC")
+                                    echo "selected"; ?>>A to Z / lowest first
+                                </option>
+                                <option value="DESC" <?php if ($order == "DESC")
+                                    echo "selected"; ?>>Z to A / highest
+                                    first</option>
                             </select>
                         </div>
                     </div>
@@ -275,30 +287,38 @@ $credits = "";
                                         <td><?php echo $number; ?></td>
                                         <td><?php echo safe($eoi["job_ref"]); ?></td>
                                         <td><?php echo safe($eoi["first_name"] . " " . $eoi["last_name"]); ?><br>
-                                            <small><?php echo safe($eoi["gender"]); ?></small></td>
+                                            <small><?php echo safe($eoi["gender"]); ?></small>
+                                        </td>
                                         <td><?php echo date("d/m/Y", strtotime($eoi["dob"])); ?></td>
                                         <td><?php echo safe($eoi["email"]); ?><br><?php echo safe($eoi["phone"]); ?></td>
                                         <td><?php echo safe($eoi["street"]); ?><br>
-                                            <?php echo safe($eoi["suburb"] . " " . $eoi["state"] . " " . $eoi["postcode"]); ?></td>
+                                            <?php echo safe($eoi["suburb"] . " " . $eoi["state"] . " " . $eoi["postcode"]); ?>
+                                        </td>
                                         <td><?php
-                                            // List the skills whose column is 1 (ticked)
-                                            $ticked = [];
-                                            foreach ($skill_names as $column => $name) {
-                                                if ($eoi[$column] == 1) {
-                                                    $ticked[] = $name;
-                                                }
+                                        // List the skills whose column is 1 (ticked)
+                                        $ticked = [];
+                                        foreach ($skill_names as $column => $name) {
+                                            if ($eoi[$column] == 1) {
+                                                $ticked[] = $name;
                                             }
-                                            echo implode(", ", $ticked); ?>
-                                            <?php if ($eoi["other_skills"] != "") { ?><br><small>Other: <?php echo safe($eoi["other_skills"]); ?></small><?php } ?></td>
-                                        <td><span class="badge badge-<?php echo strtolower($eoi["status"]); ?>"><?php echo safe($eoi["status"]); ?></span></td>
+                                        }
+                                        echo implode(", ", $ticked); ?>
+                                            <?php if ($eoi["other_skills"] != "") { ?><br><small>Other:
+                                                    <?php echo safe($eoi["other_skills"]); ?></small><?php } ?>
+                                        </td>
+                                        <td><span
+                                                class="badge badge-<?php echo strtolower($eoi["status"]); ?>"><?php echo safe($eoi["status"]); ?></span>
+                                        </td>
                                         <td>
                                             <!-- Change this EOI's status (handled by update_eoi.php) -->
                                             <form class="row-form" method="post" action="update_eoi.php">
                                                 <input type="hidden" name="eoi_number" value="<?php echo $number; ?>">
-                                                <label class="visually-hidden" for="status-<?php echo $number; ?>">New status for EOI <?php echo $number; ?></label>
+                                                <label class="visually-hidden" for="status-<?php echo $number; ?>">New status
+                                                    for EOI <?php echo $number; ?></label>
                                                 <select id="status-<?php echo $number; ?>" name="status">
                                                     <?php foreach ($statuses as $s) { ?>
-                                                        <option value="<?php echo $s; ?>" <?php if ($eoi["status"] == $s) echo "selected"; ?>><?php echo $s; ?></option>
+                                                        <option value="<?php echo $s; ?>" <?php if ($eoi["status"] == $s)
+                                                               echo "selected"; ?>><?php echo $s; ?></option>
                                                     <?php } ?>
                                                 </select>
                                                 <input class="button-small" type="submit" value="Update">
@@ -306,7 +326,8 @@ $credits = "";
                                             <!-- Delete just this EOI (handled by delete_eoi.php) -->
                                             <form class="row-form" method="post" action="delete_eoi.php">
                                                 <input type="hidden" name="eoi_number" value="<?php echo $number; ?>">
-                                                <input class="button-small button-danger" type="submit" value="Delete" aria-label="Delete EOI <?php echo $number; ?>">
+                                                <input class="button-small button-danger" type="submit" value="Delete"
+                                                    aria-label="Delete EOI <?php echo $number; ?>">
                                             </form>
                                         </td>
                                     </tr>
@@ -335,7 +356,8 @@ $credits = "";
                                     <?php } ?>
                                 </select>
                             </div>
-                            <label><input type="checkbox" name="confirm" value="yes"> I understand this cannot be undone</label>
+                            <label><input type="checkbox" name="confirm" value="yes"> I understand this cannot be
+                                undone</label>
                             <input class="button-danger" type="submit" value="Delete all for this job">
                         </div>
                     </form>

@@ -7,8 +7,7 @@ last modified: December 2026
 description: Jobs page. Every job and all its details are loaded from the database (jobs table, plus the
              job_list_items table for responsibilities and requirements). Shows a short
              summary of each job at the top, then the full description of each job, with a search bar.
-sources: Job content written by the team. ChatGPT and Claude were used for code review and simplifying;
-         the team reviewed and tested all work.
+sources: Job content written by the team. ChatGPT was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site
@@ -55,8 +54,10 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Open roles at Synapse Digital Health, including front-end web developer and UX designer positions.">
-    <meta name="keywords" content="Synapse, jobs, front-end web developer, UX designer, healthcare technology, Melbourne">
+    <meta name="description"
+        content="Open roles at Synapse Digital Health, including front-end web developer and UX designer positions.">
+    <meta name="keywords"
+        content="Synapse, jobs, front-end web developer, UX designer, healthcare technology, Melbourne">
     <meta name="author" content="Synapse group, COS10026">
     <title>Jobs | Synapse Digital Health</title>
     <link rel="stylesheet" href="styles/style.css?v=3">
@@ -105,17 +106,22 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
                 <ul>
                     <li><strong>Hybrid work:</strong> two days a week in our Melbourne office, the rest from home.</li>
                     <li><strong>Flexible hours:</strong> plan your day around study, family and appointments.</li>
-                    <li><strong>Learning budget:</strong> $2,000 a year for courses, conferences and certifications.</li>
-                    <li><strong>Mentoring:</strong> every new starter is paired with a senior team member for their first six months.</li>
-                    <li><strong>Wellbeing:</strong> five extra wellbeing days a year and free, confidential counselling.</li>
-                    <li><strong>Career growth:</strong> clear steps from junior to senior, reviewed with you every six months.</li>
+                    <li><strong>Learning budget:</strong> $2,000 a year for courses, conferences and certifications.
+                    </li>
+                    <li><strong>Mentoring:</strong> every new starter is paired with a senior team member for their
+                        first six months.</li>
+                    <li><strong>Wellbeing:</strong> five extra wellbeing days a year and free, confidential counselling.
+                    </li>
+                    <li><strong>Career growth:</strong> clear steps from junior to senior, reviewed with you every six
+                        months.</li>
                 </ul>
 
                 <!-- Search bar: search.php looks the keyword up in the jobs table -->
                 <form action="search.php" method="get" role="search">
                     <label for="job-search">Search jobs</label>
                     <div class="search-row">
-                        <input type="search" id="job-search" name="search" placeholder="For example: developer, FE001, Figma">
+                        <input type="search" id="job-search" name="search"
+                            placeholder="For example: developer, FE001, Figma">
                         <button type="submit">Search Jobs</button>
                     </div>
                 </form>
@@ -130,12 +136,17 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
                 <ul class="job-cards">
                     <?php foreach ($jobs as $job) { ?>
                         <li class="job-card">
-                            <h3><a href="#<?php echo strtolower($job["job_ref"]); ?>"><?php echo htmlspecialchars($job["title"]); ?></a></h3>
-                            <p class="job-meta"><span class="job-ref"><?php echo htmlspecialchars($job["job_ref"]); ?></span> ·
-                                <?php echo htmlspecialchars($job["location"]); ?></p>
+                            <h3><a
+                                    href="#<?php echo strtolower($job["job_ref"]); ?>"><?php echo htmlspecialchars($job["title"]); ?></a>
+                            </h3>
+                            <p class="job-meta"><span
+                                    class="job-ref"><?php echo htmlspecialchars($job["job_ref"]); ?></span> ·
+                                <?php echo htmlspecialchars($job["location"]); ?>
+                            </p>
                             <p><?php echo htmlspecialchars($job["description"]); ?></p>
                             <!-- Inline CSS: closing date shown in a softer colour -->
-                            <p style="color: #3f5d70;">Closes <?php echo date("j F Y", strtotime($job["closing_date"])); ?></p>
+                            <p style="color: #3f5d70;">Closes <?php echo date("j F Y", strtotime($job["closing_date"])); ?>
+                            </p>
                         </li>
                     <?php } ?>
                 </ul>
@@ -145,7 +156,7 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
         <!-- Full description of each job, one section per row of the jobs table -->
         <?php foreach ($jobs as $job) {
             $id = strtolower($job["job_ref"]);
-        ?>
+            ?>
             <section id="<?php echo $id; ?>" aria-labelledby="<?php echo $id; ?>-heading">
                 <h2 id="<?php echo $id; ?>-heading"><?php echo htmlspecialchars($job["title"]); ?></h2>
                 <div class="inner">
@@ -156,7 +167,8 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
                         <dt>Reference number</dt>
                         <dd class="job-ref"><?php echo htmlspecialchars($job["job_ref"]); ?></dd>
                         <dt>Salary</dt>
-                        <dd>$<?php echo number_format($job["salary_min"]); ?>–$<?php echo number_format($job["salary_max"]); ?> plus superannuation</dd>
+                        <dd>$<?php echo number_format($job["salary_min"]); ?>–$<?php echo number_format($job["salary_max"]); ?>
+                            plus superannuation</dd>
                         <dt>Reports to</dt>
                         <dd><?php echo htmlspecialchars($job["reports_to"]); ?></dd>
                         <dt>Location</dt>
@@ -191,7 +203,8 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
                     </ul>
 
                     <!-- Opens the apply form with this job's reference already filled in -->
-                    <a class="button-link" href="apply.php?job=<?php echo urlencode($job["job_ref"]); ?>">Apply for <?php echo htmlspecialchars($job["job_ref"]); ?></a>
+                    <a class="button-link" href="apply.php?job=<?php echo urlencode($job["job_ref"]); ?>">Apply for
+                        <?php echo htmlspecialchars($job["job_ref"]); ?></a>
                 </div>
             </section>
         <?php } ?>

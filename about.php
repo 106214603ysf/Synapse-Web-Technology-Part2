@@ -6,8 +6,7 @@ created: October 2026
 last modified: December 2026
 description: About page. Group details (nested list), member contributions for Project 1 and 2 and member
              quotes (loaded from the about and languages tables), group photo and fun facts table.
-sources: Quotes chosen by each member. Group photo taken by the team. ChatGPT and Claude were used for code
-         review and simplifying; the team reviewed and tested all work.
+sources: Quotes chosen by each member. Group photo taken by the team. ChatGPT was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site
@@ -40,7 +39,8 @@ $credits = "Credits: group photo taken by the team; logo created by Abrar Salahu
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Meet the Synapse team: group details, member contributions, quotes and fun facts.">
+    <meta name="description"
+        content="Meet the Synapse team: group details, member contributions, quotes and fun facts.">
     <meta name="keywords" content="Synapse, about us, team, group members, COS10026">
     <meta name="author" content="Synapse group, COS10026">
     <title>About Us | Synapse Digital Health</title>
@@ -89,12 +89,14 @@ $credits = "Credits: group photo taken by the team; logo created by Abrar Salahu
             <h2 id="contributions-heading">Member Contributions</h2>
             <div class="inner">
                 <?php if (count($members) == 0) { ?>
-                    <p class="alert alert-error" role="alert">Member details could not be loaded right now. Please try again later.</p>
+                    <p class="alert alert-error" role="alert">Member details could not be loaded right now. Please try again
+                        later.</p>
                 <?php } else { ?>
                     <dl>
                         <?php foreach ($members as $member) { ?>
                             <dt><?php echo htmlspecialchars($member["member_name"]); ?>
-                                <span class="student-id"><?php echo htmlspecialchars($member["student_id"]); ?></span></dt>
+                                <span class="student-id"><?php echo htmlspecialchars($member["student_id"]); ?></span>
+                            </dt>
                             <dd><strong>Project 1:</strong> <?php echo htmlspecialchars($member["part1_contribution"]); ?></dd>
                             <dd><strong>Project 2:</strong> <?php echo htmlspecialchars($member["part2_contribution"]); ?></dd>
                         <?php } ?>
@@ -110,8 +112,10 @@ $credits = "Credits: group photo taken by the team; logo created by Abrar Salahu
             <div class="inner">
                 <dl class="quotes">
                     <?php foreach ($members as $member) { ?>
-                        <dt><?php echo htmlspecialchars($member["member_name"]); ?> (<?php echo htmlspecialchars($member["language_name"]); ?>)</dt>
-                        <dd lang="<?php echo htmlspecialchars($member["lang_code"]); ?>" dir="rtl"><?php echo htmlspecialchars($member["quote"]); ?></dd>
+                        <dt><?php echo htmlspecialchars($member["member_name"]); ?>
+                            (<?php echo htmlspecialchars($member["language_name"]); ?>)</dt>
+                        <dd lang="<?php echo htmlspecialchars($member["lang_code"]); ?>" dir="rtl">
+                            <?php echo htmlspecialchars($member["quote"]); ?></dd>
                         <dd><q><?php echo htmlspecialchars($member["translation"]); ?></q></dd>
                     <?php } ?>
                 </dl>

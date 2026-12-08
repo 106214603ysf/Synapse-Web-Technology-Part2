@@ -8,7 +8,7 @@ description: Checks the application from apply.php on the server (real open job,
              that matches the state, age 15 to 80, and more), creates the eoi table if it does not exist,
              saves the application and shows the new EOInumber. If anything is wrong, it sends the user
              back to apply.php with a list of what to fix. Cannot be opened directly.
-sources: Claude was used to help write and simplify this code. The team reviewed and tested all work.
+sources: Claude was used as a helping tool. The team reviewed and tested all work.
 */
 
 session_start();  // used to send error messages and typed answers back to apply.php
@@ -28,17 +28,17 @@ function clean_input($data)
     return $data;
 }
 
-$job_ref      = strtoupper(clean_input($_POST["job_ref"]));   // fe001 becomes FE001
-$first_name   = clean_input($_POST["first_name"] ?? "");
-$last_name    = clean_input($_POST["last_name"] ?? "");
-$dob          = clean_input($_POST["dob"] ?? "");
-$gender       = clean_input($_POST["gender"] ?? "");
-$street       = clean_input($_POST["street"] ?? "");
-$suburb       = clean_input($_POST["suburb"] ?? "");
-$state        = clean_input($_POST["state"] ?? "");
-$postcode     = clean_input($_POST["postcode"] ?? "");
-$email        = clean_input($_POST["email"] ?? "");
-$phone        = clean_input($_POST["phone"] ?? "");
+$job_ref = strtoupper(clean_input($_POST["job_ref"]));   // fe001 becomes FE001
+$first_name = clean_input($_POST["first_name"] ?? "");
+$last_name = clean_input($_POST["last_name"] ?? "");
+$dob = clean_input($_POST["dob"] ?? "");
+$gender = clean_input($_POST["gender"] ?? "");
+$street = clean_input($_POST["street"] ?? "");
+$suburb = clean_input($_POST["suburb"] ?? "");
+$state = clean_input($_POST["state"] ?? "");
+$postcode = clean_input($_POST["postcode"] ?? "");
+$email = clean_input($_POST["email"] ?? "");
+$phone = clean_input($_POST["phone"] ?? "");
 $other_skills = clean_input($_POST["other_skills"] ?? "");
 
 // The skill checkboxes arrive as a list, so clean each one
@@ -92,8 +92,16 @@ if (!preg_match("/^\d{4}$/", $postcode)) {
     // The postcode must belong to the chosen state. Each state has its own first digits
     // (for example VIC postcodes start with 3 or 8, so 2000 is not a VIC postcode).
     // ACT allows 0 or 2 because Canberra postcodes are 2600 to 2618.
-    $state_digits = ["VIC" => "38", "NSW" => "12", "QLD" => "49", "NT" => "0",
-                     "WA" => "6", "SA" => "5", "TAS" => "7", "ACT" => "02"];
+    $state_digits = [
+        "VIC" => "38",
+        "NSW" => "12",
+        "QLD" => "49",
+        "NT" => "0",
+        "WA" => "6",
+        "SA" => "5",
+        "TAS" => "7",
+        "ACT" => "02"
+    ];
     if (isset($state_digits[$state]) && strpos($state_digits[$state], $postcode[0]) === false) {
         $errors[] = "Postcode $postcode does not match the state $state.";
     }
@@ -102,19 +110,21 @@ if (!preg_match("/^\d{4}$/", $postcode)) {
 // - the name part can have dots, but not at the start or end, and not two in a row
 // - the domain is one or more words joined by dots (example.com, mail.example.com.au)
 // - the ending must be at least 2 letters (.com, .au)
-if (strlen($email) > 100 ||
-    !preg_match("/^[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/", $email)) {
+if (
+    strlen($email) > 100 ||
+    !preg_match("/^[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/", $email)
+) {
     $errors[] = "Email address is required and must be in a valid format, for example name@example.com.";
 }
 if (!preg_match("/^\d{8,12}$/", $phone)) {
     $errors[] = "Phone number is required: 8 to 12 digits.";
 }
 // Turn the ticked skills into a yes (1) or no (0) for each skill column in the eoi table
-$skill_html5         = in_array("HTML5", $skills) ? 1 : 0;
-$skill_css3          = in_array("CSS3", $skills) ? 1 : 0;
+$skill_html5 = in_array("HTML5", $skills) ? 1 : 0;
+$skill_css3 = in_array("CSS3", $skills) ? 1 : 0;
 $skill_accessibility = in_array("Accessibility", $skills) ? 1 : 0;
-$skill_healthcare    = in_array("Healthcare Technology", $skills) ? 1 : 0;
-$skill_uiux          = in_array("UI/UX Design", $skills) ? 1 : 0;
+$skill_healthcare = in_array("Healthcare Technology", $skills) ? 1 : 0;
+$skill_uiux = in_array("UI/UX Design", $skills) ? 1 : 0;
 
 if ($skill_html5 + $skill_css3 + $skill_accessibility + $skill_healthcare + $skill_uiux == 0) {
     $errors[] = "Please select at least one skill.";
@@ -144,9 +154,18 @@ if (count($errors) == 0 && $conn) {
 if (count($errors) > 0) {
     $_SESSION["eoi_errors"] = $errors;
     $_SESSION["eoi_old"] = [
-        "job_ref" => $job_ref, "first_name" => $first_name, "last_name" => $last_name, "dob" => $dob,
-        "gender" => $gender, "street" => $street, "suburb" => $suburb, "state" => $state,
-        "postcode" => $postcode, "email" => $email, "phone" => $phone, "skills" => $skills,
+        "job_ref" => $job_ref,
+        "first_name" => $first_name,
+        "last_name" => $last_name,
+        "dob" => $dob,
+        "gender" => $gender,
+        "street" => $street,
+        "suburb" => $suburb,
+        "state" => $state,
+        "postcode" => $postcode,
+        "email" => $email,
+        "phone" => $phone,
+        "skills" => $skills,
         "other_skills" => $other_skills
     ];
     header("Location: apply.php#form-heading");
@@ -196,10 +215,27 @@ if (!$conn) {
 
     if ($stmt) {
         // "s" = text, "i" = whole number: 11 text values, 5 skill numbers (1 or 0), then other skills
-        mysqli_stmt_bind_param($stmt, "sssssssssssiiiiis",
-            $job_ref, $first_name, $last_name, $dob_for_db, $gender, $street,
-            $suburb, $state, $postcode, $email, $phone,
-            $skill_html5, $skill_css3, $skill_accessibility, $skill_healthcare, $skill_uiux, $other_skills);
+        mysqli_stmt_bind_param(
+            $stmt,
+            "sssssssssssiiiiis",
+            $job_ref,
+            $first_name,
+            $last_name,
+            $dob_for_db,
+            $gender,
+            $street,
+            $suburb,
+            $state,
+            $postcode,
+            $email,
+            $phone,
+            $skill_html5,
+            $skill_css3,
+            $skill_accessibility,
+            $skill_healthcare,
+            $skill_uiux,
+            $other_skills
+        );
 
         if (mysqli_stmt_execute($stmt)) {
             $eoi_number = mysqli_insert_id($conn);   // the EOInumber MySQL just created
@@ -243,14 +279,17 @@ $credits = "";
             <?php if ($db_error) { ?>
                 <h2 id="result-heading">Something went wrong</h2>
                 <div class="inner">
-                    <p class="alert alert-error" role="alert">Sorry, we could not save your application. Please try again later.</p>
+                    <p class="alert alert-error" role="alert">Sorry, we could not save your application. Please try again
+                        later.</p>
                     <a class="button-link" href="apply.php">Back to the form</a>
                 </div>
             <?php } else { ?>
                 <h2 id="result-heading">Application received</h2>
                 <div class="inner">
-                    <p class="alert alert-success" role="status">Thank you, <?php echo $first_name; ?>. Your application for job
-                        <?php echo $job_ref; ?> has been received.</p>
+                    <p class="alert alert-success" role="status">Thank you, <?php echo $first_name; ?>. Your application for
+                        job
+                        <?php echo $job_ref; ?> has been received.
+                    </p>
                     <p>Your Expression of Interest number is <strong><?php echo $eoi_number; ?></strong>.
                         Please keep it for your records.</p>
                     <a class="button-link" href="jobs.php">Back to Jobs</a>

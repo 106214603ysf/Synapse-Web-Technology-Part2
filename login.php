@@ -7,7 +7,7 @@ last modified: December 2026
 description: HR manager login. Checks the username and password against the users table (passwords are
              stored as hashes). After 3 wrong attempts, logging in is blocked for 5 minutes.
              A manager who is already logged in is sent straight to manage.php.
-sources: ChatGPT and Claude were used for code review and the page design; the team reviewed and tested all work.
+sources: ChatGPT was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();
@@ -146,7 +146,8 @@ $credits = "";
                     <input type="submit" value="Log in">
                 </form>
 
-                <p class="login-note">For staff only. You stay logged in while you browse the site until you log out.</p>
+                <p class="login-note">For staff only. You stay logged in while you browse the site until you log out.
+                </p>
             </div>
         </div>
     </main>
