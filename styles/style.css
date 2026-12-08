@@ -7,7 +7,7 @@ description: Shared stylesheet for every page of the Synapse website. Part 1 (HT
              the same file so both versions look the same; the login and manage rules are only used by Part 2.
              Pages link it as style.css?v=3 so browsers load the newest version instead of an old saved copy.
 sources: The background wave graphic (styles/images/waves.svg) was designed by the Synapse group.
-         Claude was used to help review and tidy this stylesheet; the team reviewed and tested all work.
+         Claude was used as a helping tool and the team reviewed and tested all work.
 */
 
 /* ---------- Colour variables (:root) so the palette is changed in one place ---------- */
@@ -26,11 +26,13 @@ sources: The background wave graphic (styles/images/waves.svg) was designed by t
 
 /* ---------- General: universal selector, box model, base typography ---------- */
 * {
-    box-sizing: border-box; /* padding and borders stay inside the set width */
+    box-sizing: border-box;
+    /* padding and borders stay inside the set width */
 }
 
 html {
-    scroll-behavior: smooth; /* smooth jump for the skip link and job anchors */
+    scroll-behavior: smooth;
+    /* smooth jump for the skip link and job anchors */
 }
 
 /* Accessibility: respect users who turn animations off in their system */
@@ -43,7 +45,8 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
-    font: 1rem/1.6 "Inter", "Segoe UI", Arial, sans-serif; /* rem so text scales with user settings */
+    font: 1rem/1.6 "Inter", "Segoe UI", Arial, sans-serif;
+    /* rem so text scales with user settings */
     color: var(--text);
     /* Background graphic: wave image from styles/images over CSS gradients */
     background:
@@ -61,7 +64,8 @@ section[id] {
 }
 
 a {
-    color: var(--light-blue); /* light links for contrast on dark backgrounds */
+    color: var(--light-blue);
+    /* light links for contrast on dark backgrounds */
 }
 
 a:hover {
@@ -69,7 +73,8 @@ a:hover {
 }
 
 img {
-    max-width: 100%; /* flexible images for responsive design */
+    max-width: 100%;
+    /* flexible images for responsive design */
     height: auto;
 }
 
@@ -104,7 +109,8 @@ header {
 }
 
 .header-title {
-    margin-right: auto; /* pushes the nav to the right */
+    margin-right: auto;
+    /* pushes the nav to the right */
 }
 
 header h1 {
@@ -161,7 +167,7 @@ main {
 }
 
 /* Child selector: each top-level section is a dark card */
-main > section,
+main>section,
 .feature-strip {
     margin: 0 0 28px;
     padding: 30px;
@@ -174,7 +180,8 @@ main > section,
 
 /* Light inner panel: dark text on a light background keeps contrast high */
 .inner {
-    display: flow-root; /* contains the floated aside on the jobs page */
+    display: flow-root;
+    /* contains the floated aside on the jobs page */
     padding: 22px;
     background: var(--panel);
     color: var(--dark-text);
@@ -223,7 +230,8 @@ button:hover,
 input[type="submit"]:hover,
 .button-link:hover {
     color: white;
-    filter: brightness(1.15); /* hover feedback */
+    filter: brightness(1.15);
+    /* hover feedback */
 }
 
 .button-secondary:hover {
@@ -319,7 +327,8 @@ td {
 }
 
 th {
-    background: #075486; /* white text on this dark blue passes contrast */
+    background: #075486;
+    /* white text on this dark blue passes contrast */
     color: white;
 }
 
@@ -334,7 +343,8 @@ tbody tr:hover td {
 }
 
 .table-scroll {
-    overflow-x: auto; /* wide tables scroll sideways on small screens */
+    overflow-x: auto;
+    /* wide tables scroll sideways on small screens */
 }
 
 /* ---------- Images and figures ---------- */
@@ -349,7 +359,8 @@ figcaption {
 }
 
 .inner figcaption {
-    color: #3f5d70; /* darker so it passes 4.5:1 contrast on the light panel */
+    color: #3f5d70;
+    /* darker so it passes 4.5:1 contrast on the light panel */
 }
 
 /* ---------- Home page ---------- */
@@ -360,7 +371,8 @@ figcaption {
 }
 
 .intro-layout {
-    display: grid; /* two columns: text and image */
+    display: grid;
+    /* two columns: text and image */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 35px;
@@ -396,7 +408,8 @@ figcaption {
 }
 
 .search-row {
-    display: flex; /* input and button on one line */
+    display: flex;
+    /* input and button on one line */
     gap: 12px;
     margin-top: 6px;
 }
@@ -489,7 +502,8 @@ figcaption {
 }
 
 .form-actions {
-    display: flex; /* Flexbox row for the buttons */
+    display: flex;
+    /* Flexbox row for the buttons */
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -842,7 +856,7 @@ textarea:focus-visible {
         padding: 20px 12px;
     }
 
-    main > section {
+    main>section {
         padding: 20px;
     }
 
