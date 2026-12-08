@@ -7,6 +7,9 @@
             <a href="https://synapse2026.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog">Jira</a> |
             <a href="https://github.com/106214603ysf/Synapse-Web-Technology-Part2">GitHub Repository</a> |
             <a href="mailto:info@synapse-health.com">Email</a>
+            <?php if ($page != "login" && $page != "manage") { ?>
+            | <a href="login.php">Manager Login</a>
+            <?php } ?>
         </p>
 
         <p>&copy; 2026 Synapse Digital Health</p>

@@ -37,5 +37,6 @@ CREATE TABLE users (
   password_hash VARCHAR(255) NOT NULL
 );
 
+-- Password hash generated with password_hash() (AI assisted)
 INSERT INTO users (username, password_hash)
 VALUES ('admin', '$2y$10$thVR0dTrwTFre4fc2DUtWOVcKPGyhMrOcGeN3j8o2s8tljCQx8/q.');
