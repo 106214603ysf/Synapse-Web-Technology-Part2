@@ -249,7 +249,7 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
                     <!-- Flexbox row for the submit and reset buttons -->
                     <div class="form-actions">
                         <input type="submit" value="Submit Application">
-                        <input type="reset" value="Reset Form">
+                        <a class="button-link button-secondary" href="apply.php">Reset Form</a>
                     </div>
                 </form>
             </div>
