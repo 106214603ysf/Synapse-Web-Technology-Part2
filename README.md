@@ -22,6 +22,8 @@ Part 2 turns the static Part 1 website into a working web application with **PHP
 
 **Manager login:** username `admin`, password `admin` (`http://localhost/project2/login.php`).
 
+**Jobs admin login:** username `jobs`, password `jobs` (same login page). Opens `manage_jobs.php` to add, edit, close and delete jobs.
+
 ## Pages and files
 | File | What it does | Built by |
 | --- | --- | --- |
@@ -31,7 +33,8 @@ Part 2 turns the static Part 1 website into a working web application with **PHP
 | `apply.php` | Job application form (browser validation turned off, answers kept if there are errors) | Amani Aly |
 | `process_eoi.php` | Cleans and validates every field on the server, creates the `eoi` table if needed, saves the application and shows the EOI number | Amani Aly |
 | `about.php` | Group details, member contributions and quotes loaded from the `about` table, group photo, fun facts | Abdullah Maithalouni |
-| `login.php` / `logout.php` | Secure HR manager login and logout | Abdullah Maithalouni |
+| `login.php` / `logout.php` | Secure staff login and logout; sends HR to `manage.php` and the jobs admin to `manage_jobs.php` | Abdullah Maithalouni |
+| `manage_jobs.php` | Jobs admin page: add, edit, change availability (Open, Limited spaces, Closed) and delete jobs | Abdullah Maithalouni |
 | `manage.php` | HR manager dashboard: list, filter and sort EOIs, change status, delete | Youssof Hussein |
 | `update_eoi.php` / `delete_eoi.php` | Change an EOI's status / delete EOIs (all for a job, or one) | Abrar Salahuddin |
 | `header.inc`, `nav.inc`, `footer.inc` | Shared header, menu and footer included on every page | Abdullah Maithalouni |
@@ -45,10 +48,10 @@ primary key, and no field depends on another non-key field. Foreign keys link th
 
 | Table | Contents |
 | --- | --- |
-| `jobs` | One row per job: reference, title, description, salary, reporting line, location, employment, closing date |
+| `jobs` | One row per job: reference, title, description, salary, reporting line, location, employment, closing date, `status` (`Open`, `Limited spaces`, `Closed`; closed jobs are hidden from the public pages) |
 | `job_list_items` | Each job's responsibilities, essential and preferable requirements, one item per row (linked to `jobs`) |
 | `eoi` | One field for every input on the apply form (each skill is its own yes/no column), plus `status` (`New`, `Current`, `Final`, default `New`); `job_ref` linked to `jobs` |
-| `users` | Manager usernames and **hashed** passwords |
+| `users` | Staff usernames, **hashed** passwords and `role` (`hr` or `jobs`) |
 | `about` | Each member's Project 1 and Project 2 contributions, quote and translation (linked to `languages`) |
 | `languages` | Each language code and its name (e.g. `ar` = Arabic), stored once |
 
@@ -76,6 +79,12 @@ all closing on 2 February 2027, and four sample applications so the manager page
 - Delete all EOIs for a job reference (with a confirm tick box), or delete one EOI
 - Summary tiles showing how many applications have each status
 
+## Jobs admin features (`manage_jobs.php`)
+- Add a job with every detail, including its responsibilities and requirements (one per line)
+- Edit any job, including closed ones
+- Change a job's availability: Open, Limited spaces or Closed (closed jobs are hidden on the Jobs, Home, Search and Apply pages and cannot be applied for)
+- Delete a job; a job that already has applications cannot be deleted and should be set to Closed instead
+
 ## Security
 - Server-side validation and sanitising of every input (`trim`, `stripslashes`, `htmlspecialchars`, regular expressions)
 - All browser (HTML5) form validation turned off on the application form, as required
@@ -83,6 +92,7 @@ all closing on 2 February 2027, and four sample applications so the manager page
 - Passwords stored as hashes (`password_hash` / `password_verify`), never as plain text
 - New session ID after login, login blocked for 5 minutes after 3 wrong attempts
 - Manager pages, and `process_eoi.php`, `update_eoi.php` and `delete_eoi.php`, cannot be opened directly
+- Each login only reaches its own pages: HR cannot open `manage_jobs.php`, and the jobs admin cannot open the applications pages
 - The session is kept on every page, so a manager stays logged in while browsing until they log out
 
 ## Improvements after Part 1 feedback
