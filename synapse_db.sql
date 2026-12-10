@@ -75,11 +75,13 @@ INSERT INTO about (member_name, student_id, part1_contribution, part2_contributi
 CREATE TABLE users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(50)  NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL
+  password_hash VARCHAR(255) NOT NULL,
+  role          VARCHAR(10)  NOT NULL DEFAULT 'hr'
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-INSERT INTO users (username, password_hash) VALUES
-('admin', '$2y$10$thVR0dTrwTFre4fc2DUtWOVcKPGyhMrOcGeN3j8o2s8tljCQx8/q.');
+INSERT INTO users (username, password_hash, role) VALUES
+('admin', '$2y$10$thVR0dTrwTFre4fc2DUtWOVcKPGyhMrOcGeN3j8o2s8tljCQx8/q.', 'hr'),
+('jobs', '$2y$10$FYEZ6TPE5exchXq4/fG64OH0mypgHovG8cFuFZH7.dQ9bH6aOnF1u', 'jobs');
 
 -- ------------------------------------------------------------
 -- jobs: every single-value detail from the Part 1 jobs page (Youssof)
@@ -93,7 +95,8 @@ CREATE TABLE jobs (
   reports_to   VARCHAR(100) NOT NULL,
   location     VARCHAR(100) NOT NULL,
   employment   VARCHAR(30)  NOT NULL,
-  closing_date DATE NOT NULL
+  closing_date DATE NOT NULL,
+  status       VARCHAR(20)  NOT NULL DEFAULT 'Open'
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 INSERT INTO jobs (job_ref, title, description, salary_min, salary_max, reports_to, location, employment, closing_date) VALUES

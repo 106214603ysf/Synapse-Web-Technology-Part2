@@ -29,7 +29,7 @@ if (isset($_GET["job"]) && !isset($old["job_ref"])) {
 require_once "settings.php";
 $open_jobs = [];
 if ($conn) {
-    $result = mysqli_query($conn, "SELECT job_ref, title FROM jobs WHERE closing_date >= CURDATE() ORDER BY RIGHT(job_ref, 3)");
+    $result = mysqli_query($conn, "SELECT job_ref, title FROM jobs WHERE closing_date >= CURDATE() AND status != 'Closed' ORDER BY RIGHT(job_ref, 3)");
     if ($result) {
         $open_jobs = mysqli_fetch_all($result, MYSQLI_ASSOC);
     }

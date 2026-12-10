@@ -19,7 +19,7 @@ $jobs_by_type = [];
 $total = 0;
 
 if ($conn) {
-    $result = mysqli_query($conn, "SELECT job_ref, title, employment, location, closing_date FROM jobs ORDER BY employment, job_ref");
+    $result = mysqli_query($conn, "SELECT job_ref, title, employment, location, closing_date FROM jobs WHERE status != 'Closed' ORDER BY employment, job_ref");
     if ($result) {
         while ($row = mysqli_fetch_assoc($result)) {
             $jobs_by_type[$row["employment"]][] = $row;

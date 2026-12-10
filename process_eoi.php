@@ -135,7 +135,7 @@ require_once "settings.php";
 
 // The job reference must belong to a real job in the jobs table, and that job must still be open
 if (count($errors) == 0 && $conn) {
-    $stmt = mysqli_prepare($conn, "SELECT closing_date FROM jobs WHERE job_ref = ?");
+    $stmt = mysqli_prepare($conn, "SELECT closing_date, status FROM jobs WHERE job_ref = ?");
     if ($stmt) {
         mysqli_stmt_bind_param($stmt, "s", $job_ref);
         mysqli_stmt_execute($stmt);
@@ -145,6 +145,8 @@ if (count($errors) == 0 && $conn) {
         } elseif ($job["closing_date"] < date("Y-m-d")) {
             // The job is real but its closing date has passed
             $errors[] = "Applications for job $job_ref closed on " . date("d/m/Y", strtotime($job["closing_date"])) . ".";
+        } elseif ($job["status"] == "Closed") {
+            $errors[] = "Job $job_ref is closed and is not taking applications any more.";
         }
         mysqli_stmt_close($stmt);
     }

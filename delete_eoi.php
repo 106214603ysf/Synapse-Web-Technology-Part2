@@ -17,6 +17,10 @@ if (!isset($_SESSION["username"])) {
     header("Location: login.php");
     exit();
 }
+if (isset($_SESSION["role"]) && $_SESSION["role"] != "hr") {
+    header("Location: manage_jobs.php");
+    exit();
+}
 
 // Cannot be opened directly: it must be sent from a form on manage.php
 if ($_SERVER["REQUEST_METHOD"] != "POST") {

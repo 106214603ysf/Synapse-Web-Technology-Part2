@@ -22,7 +22,7 @@ if (!$conn) {
     $error = "Sorry, job listings are unavailable right now. Please try again later.";
 } else {
     // RIGHT(job_ref, 3) sorts by the last 3 digits, so jobs show in the order they were added (001, 002, 003)
-    $result = mysqli_query($conn, "SELECT * FROM jobs ORDER BY RIGHT(job_ref, 3)");
+    $result = mysqli_query($conn, "SELECT * FROM jobs WHERE status != 'Closed' ORDER BY RIGHT(job_ref, 3)");
     if ($result) {
         while ($row = mysqli_fetch_assoc($result)) {
             $jobs[] = $row;
@@ -143,6 +143,9 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
                                     class="job-ref"><?php echo htmlspecialchars($job["job_ref"]); ?></span> ·
                                 <?php echo htmlspecialchars($job["location"]); ?>
                             </p>
+                            <?php if ($job["status"] == "Limited spaces") { ?>
+                                <p><span class="badge badge-limited">Limited spaces</span></p>
+                            <?php } ?>
                             <p><?php echo htmlspecialchars($job["description"]); ?></p>
                             <!-- Inline CSS: closing date shown in a softer colour -->
                             <p style="color: #3f5d70;">Closes <?php echo date("j F Y", strtotime($job["closing_date"])); ?>
@@ -177,6 +180,8 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
                         <dd><?php echo htmlspecialchars($job["employment"]); ?></dd>
                         <dt>Closing date</dt>
                         <dd><?php echo date("j F Y", strtotime($job["closing_date"])); ?></dd>
+                        <dt>Availability</dt>
+                        <dd><?php echo htmlspecialchars($job["status"]); ?></dd>
                     </dl>
 
                     <!-- Ordered list: responsibilities -->

@@ -7,7 +7,11 @@
                 <li><a href="about.php"<?php if ($page == "about") echo ' aria-current="page"'; ?>>About Us</a></li>
                 <?php if (isset($_SESSION["username"])) { ?>
                     <!-- Only shown while a manager is logged in, so they can get back to the manage page from anywhere -->
-                    <li><a href="manage.php" class="nav-manage"<?php if ($page == "manage") echo ' aria-current="page"'; ?>>Manage</a></li>
+                    <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "jobs") { ?>
+                        <li><a href="manage_jobs.php" class="nav-manage"<?php if ($page == "manage") echo ' aria-current="page"'; ?>>Manage Jobs</a></li>
+                    <?php } else { ?>
+                        <li><a href="manage.php" class="nav-manage"<?php if ($page == "manage") echo ' aria-current="page"'; ?>>Manage</a></li>
+                    <?php } ?>
                 <?php } ?>
             </ul>
         </nav>

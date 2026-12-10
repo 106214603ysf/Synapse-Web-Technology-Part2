@@ -12,7 +12,11 @@
             <a href="mailto:info@synapse-health.com">Email</a> |
             <?php if (isset($_SESSION["username"])) { ?>
                 <!-- A logged-in manager sees links back to the manage page and to log out -->
-                <a href="manage.php">Manage Applications</a> |
+                <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "jobs") { ?>
+                    <a href="manage_jobs.php">Manage Jobs</a> |
+                <?php } else { ?>
+                    <a href="manage.php">Manage Applications</a> |
+                <?php } ?>
                 <a href="logout.php">Log out (<?php echo htmlspecialchars($_SESSION["username"]); ?>)</a>
             <?php } else { ?>
                 <a href="login.php">Manager Login</a>

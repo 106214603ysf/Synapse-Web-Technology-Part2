@@ -728,6 +728,34 @@ figcaption {
     color: #125c31;
 }
 
+.badge-open {
+    background: #d8f5e3;
+    color: #125c31;
+}
+.badge-limited {
+    background: #fff1c7;
+    color: #6b4200;
+}
+.badge-closed {
+    background: #e6e6e6;
+    color: #3a3a3a;
+}
+
+.job-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 20px;
+}
+.job-form-grid label,
+.job-lists label {
+    display: block;
+    font-weight: 700;
+}
+.job-lists textarea {
+    width: 100%;
+    min-height: 110px;
+}
+
 /* Danger zone box for deleting all applications for a job */
 .danger-zone {
     padding: 18px;

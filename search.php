@@ -29,8 +29,9 @@ if ($search != "") {
         // Matches the title, reference or description, or any responsibility or requirement
         // of the job (those are stored in the job_list_items table)
         $stmt = mysqli_prepare($conn, "SELECT * FROM jobs
-            WHERE title LIKE ? OR job_ref LIKE ? OR description LIKE ?
-               OR job_ref IN (SELECT job_ref FROM job_list_items WHERE item_text LIKE ?)
+            WHERE status != 'Closed'
+              AND (title LIKE ? OR job_ref LIKE ? OR description LIKE ?
+               OR job_ref IN (SELECT job_ref FROM job_list_items WHERE item_text LIKE ?))
             ORDER BY RIGHT(job_ref, 3)");
 
         if ($stmt) {

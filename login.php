@@ -14,7 +14,11 @@ session_start();
 
 // Already logged in? Go straight to the manage page, so the session is never "lost"
 if (isset($_SESSION["username"])) {
-    header("Location: manage.php");
+    if (isset($_SESSION["role"]) && $_SESSION["role"] == "jobs") {
+        header("Location: manage_jobs.php");
+    } else {
+        header("Location: manage.php");
+    }
     exit();
 }
 
@@ -47,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$locked) {
         $error = "Sorry, login is unavailable right now. Please try again later.";
     } else {
         // Prepared statement: find the stored password hash for this username
-        $stmt = mysqli_prepare($conn, "SELECT password_hash FROM users WHERE username = ?");
+        $stmt = mysqli_prepare($conn, "SELECT password_hash, role FROM users WHERE username = ?");
         mysqli_stmt_bind_param($stmt, "s", $username);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
@@ -58,8 +62,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$locked) {
         if ($user && password_verify($password, $user["password_hash"])) {
             session_regenerate_id(true);           // new session id after login (stops session hijacking)
             $_SESSION["username"] = $username;
+            $_SESSION["role"] = $user["role"];
             unset($_SESSION["login_attempts"], $_SESSION["lock_until"]);
-            header("Location: manage.php");
+            if ($user["role"] == "jobs") {
+                header("Location: manage_jobs.php");
+            } else {
+                header("Location: manage.php");
+            }
             exit();
         } else {
             // Wrong details: count the attempt, and lock the login after too many
