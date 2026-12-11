@@ -56,7 +56,7 @@ INSERT INTO about (member_name, student_id, part1_contribution, part2_contributi
  'ar', 'ارفع صوتك، قف بثبات، واترك أثراً.', 'Be loud, stand tall, leave a mark.'),
 ('Abdullah Maithalouni', '106194323',
  'Communication Representative. Developed the About page, contributed significantly to the website''s CSS design and styling, and reviewed other pages to maintain consistency. Also supported communication between team members.',
- 'Built the PHP include files, settings.php, about.php, login.php and logout.php. Created the about and users tables, loaded member contributions from the database and implemented secure login verification.',
+ 'Built the PHP include files, settings.php, about.php, login.php and logout.php. Created the about and users tables, loaded member contributions from the database and implemented secure login verification. Also built the Manage Jobs page (manage_jobs.php) and the jobs admin role, so new jobs can be added, edited, closed and deleted without changing any code.',
  'ar', 'تخشى الطبقة الحاكمة التعليم لأنه يجعل الطاعة مستحيلة.', 'The ruling class fears education because it makes obedience impossible.'),
 ('Youssof Hussein', '106214603',
  'Group Coordinator. Developed the Jobs page and inclusion statement, created the GitHub repository and Jira project, coordinated group activities, and contributed to the CSS styling.',
@@ -76,7 +76,7 @@ CREATE TABLE users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(50)  NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  role          VARCHAR(10)  NOT NULL DEFAULT 'hr'
+  role          ENUM('hr', 'jobs') NOT NULL DEFAULT 'hr'
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 INSERT INTO users (username, password_hash, role) VALUES
@@ -96,7 +96,7 @@ CREATE TABLE jobs (
   location     VARCHAR(100) NOT NULL,
   employment   VARCHAR(30)  NOT NULL,
   closing_date DATE NOT NULL,
-  status       VARCHAR(20)  NOT NULL DEFAULT 'Open'
+  status       ENUM('Open', 'Limited spaces', 'Closed') NOT NULL DEFAULT 'Open'
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 INSERT INTO jobs (job_ref, title, description, salary_min, salary_max, reports_to, location, employment, closing_date) VALUES

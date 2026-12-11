@@ -1,0 +1,924 @@
+/*
+filename: style.css
+author: Synapse group (Amani Aly, Abdullah Maithalouni, Youssof Hussein, Abrar Salahuddin)
+created: October 2026
+last modified: December 2026
+description: Shared stylesheet for every page of the Synapse website. Part 1 (HTML) and Part 2 (PHP) use
+             the same file so both versions look the same; the login and manage rules are only used by Part 2.
+             Pages link it as style.css?v=3 so browsers load the newest version instead of an old saved copy.
+sources: The background wave graphic (styles/images/waves.svg) was designed by the Synapse group.
+         Claude was used as a helping tool.
+*/
+
+/* ---------- Colour variables (:root) so the palette is changed in one place ---------- */
+:root {
+    --dark: #020d18;
+    --navy: #041a2c;
+    --blue: #063b65;
+    --cyan: #20c9f3;
+    --light-blue: #a8e6ff;
+    --panel: #e3f3fc;
+    --text: #eaf8ff;
+    --dark-text: #102c43;
+    --border: #1676a3;
+    --danger: #b00020;
+}
+
+/* ---------- General: universal selector, box model, base typography ---------- */
+* {
+    box-sizing: border-box;
+    /* padding and borders stay inside the set width */
+}
+
+html {
+    scroll-behavior: smooth;
+    /* smooth jump for the skip link and job anchors */
+}
+
+/* Accessibility: respect users who turn animations off in their system */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font: 1rem/1.6 "Inter", "Segoe UI", Arial, sans-serif;
+    /* rem so text scales with user settings */
+    color: var(--text);
+    /* Background graphic: wave image from styles/images over CSS gradients */
+    background:
+        url("images/waves.svg") center bottom / 100% 40vh no-repeat,
+        radial-gradient(ellipse at 90% 45%, #075c96 0%, transparent 45%),
+        radial-gradient(ellipse at 5% 85%, #064b79 0%, transparent 40%),
+        linear-gradient(145deg, #020d18, #03182b 60%, #020d18);
+    background-attachment: fixed;
+}
+
+/* Sections that are jumped to (skip link, job anchors) do not sit tight against the top edge */
+#main-content,
+section[id] {
+    scroll-margin-top: 20px;
+}
+
+a {
+    color: var(--light-blue);
+    /* light links for contrast on dark backgrounds */
+}
+
+a:hover {
+    color: #ffffff;
+}
+
+img {
+    max-width: 100%;
+    /* flexible images for responsive design */
+    height: auto;
+}
+
+h2 {
+    margin-top: 0;
+    color: var(--light-blue);
+    font-size: 1.9rem;
+}
+
+h3 {
+    color: var(--light-blue);
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 5%;
+    background: #020c16;
+    border-bottom: 3px solid var(--cyan);
+}
+
+.logo-link {
+    flex: 0 0 220px;
+}
+
+.brand-logo {
+    display: block;
+    width: 220px;
+    height: auto;
+}
+
+.header-title {
+    margin-right: auto;
+    /* pushes the nav to the right */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.tagline {
+    margin: 0;
+    color: var(--light-blue);
+}
+
+/* Navigation: list shown as a horizontal row of pill links */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px 18px;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    background: var(--blue);
+}
+
+/* The Manage link (only shown to a logged-in manager) has a dashed border so it stands apart */
+nav .nav-manage {
+    border-style: dashed;
+}
+
+/* Attribute selector: highlights the link for the current page (aria-current) */
+nav a[aria-current="page"] {
+    background: linear-gradient(120deg, #20c9f3, #0788c3);
+    border-color: transparent;
+    color: #031827;
+}
+
+/* ---------- Main content cards ---------- */
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 32px 20px;
+}
+
+/* Child selector: each top-level section is a dark card */
+main>section,
+.feature-strip {
+    margin: 0 0 28px;
+    padding: 30px;
+    background: linear-gradient(135deg, #073653, #092d49 60%, #06476c);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--cyan);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px #00000040;
+}
+
+/* Light inner panel: dark text on a light background keeps contrast high */
+.inner {
+    display: flow-root;
+    /* contains the floated aside on the jobs page */
+    padding: 22px;
+    background: var(--panel);
+    color: var(--dark-text);
+    border-radius: 10px;
+}
+
+.inner a:not(.button-link) {
+    color: #075d90;
+}
+
+.inner h3 {
+    color: #083d62;
+}
+
+/* ---------- Buttons ---------- */
+button,
+input[type="submit"],
+input[type="reset"],
+.button-link {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #063f78, #075d9e);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+input[type="reset"],
+.button-secondary {
+    background: #d6eaf4;
+    color: #17344b;
+    border: 1px solid #9ebed0;
+}
+
+/* input.button-danger is more specific than input[type="submit"], so the red always wins */
+.button-danger,
+input.button-danger {
+    background: var(--danger);
+}
+
+button:hover,
+input[type="submit"]:hover,
+.button-link:hover {
+    color: white;
+    filter: brightness(1.15);
+    /* hover feedback */
+}
+
+.button-secondary:hover {
+    color: #17344b;
+}
+
+/* Small buttons used inside the manage table */
+input.button-small,
+.button-link.button-small {
+    padding: 6px 14px;
+    font-size: 0.9rem;
+}
+
+/* ---------- Forms ---------- */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 11px;
+    font: inherit;
+    color: #17344b;
+    background: white;
+    border: 1px solid #a7c8da;
+    border-radius: 8px;
+}
+
+label {
+    font-weight: bold;
+}
+
+fieldset {
+    margin: 0 0 20px;
+    padding: 20px;
+    border: 1px solid #b2d9ef;
+    border-radius: 10px;
+}
+
+legend {
+    padding: 0 8px;
+    font-weight: bold;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ---------- Messages (errors and success) ---------- */
+.alert {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.alert ul {
+    margin: 8px 0 0;
+    font-weight: normal;
+}
+
+.alert-error {
+    background: #fdecee;
+    color: #7a0016;
+    border-left: 5px solid var(--danger);
+}
+
+.alert-success {
+    background: #e3f7ea;
+    color: #125c31;
+    border-left: 5px solid #1e8a4c;
+}
+
+/* ---------- Tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: 10px;
+    color: #075481;
+    font-weight: bold;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #a8cde0;
+    text-align: left;
+}
+
+th {
+    background: #075486;
+    /* white text on this dark blue passes contrast */
+    color: white;
+}
+
+td {
+    background: #f6fbff;
+    color: #17344b;
+}
+
+/* Hover effect: highlights the row being read */
+tbody tr:hover td {
+    background: #ccecff;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    /* wide tables scroll sideways on small screens */
+}
+
+/* ---------- Images and figures ---------- */
+figure {
+    margin: 0 auto;
+}
+
+figcaption {
+    padding: 10px;
+    text-align: center;
+    color: #a9c8cf;
+}
+
+.inner figcaption {
+    color: #3f5d70;
+    /* darker so it passes 4.5:1 contrast on the light panel */
+}
+
+/* ---------- Home page ---------- */
+.home-page .hero {
+    background:
+        radial-gradient(circle at 92% 20%, #0b85b533, transparent 43%),
+        linear-gradient(130deg, #073653, #092d49);
+}
+
+.intro-layout {
+    display: grid;
+    /* two columns: text and image */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+}
+
+.hero h2 {
+    color: white;
+    font-size: 2.6rem;
+}
+
+.hero figure {
+    text-align: center;
+}
+
+.home-page .hero figure img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: auto;
+    border-radius: 12px;
+}
+
+.feature-strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 18px;
+    list-style: none;
+    font-weight: 600;
+    background: linear-gradient(100deg, #06314e, #075486);
+}
+
+.search-row {
+    display: flex;
+    /* input and button on one line */
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------- Jobs and search pages ---------- */
+/* Aside floated right, 25% wide, with margin, padding and border (assignment requirement) */
+.jobs-page aside {
+    float: right;
+    width: 25%;
+    margin: 0 0 20px 20px;
+    padding: 16px;
+    background: #d9f1ff;
+    color: #17344b;
+    border: 2px solid #7dcff2;
+    border-radius: 10px;
+}
+
+.jobs-page aside h3 {
+    margin-top: 0;
+}
+
+.jobs-page dt {
+    color: #075481;
+    font-weight: bold;
+}
+
+/* Short summary cards for each job at the top of the jobs page and on the search page */
+.job-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.job-card {
+    padding: 18px;
+    background: white;
+    border: 1px solid #b2d9ef;
+    border-top: 4px solid var(--cyan);
+    border-radius: 10px;
+}
+
+.job-card h3 {
+    margin: 0 0 6px;
+}
+
+.job-card p {
+    margin: 6px 0;
+}
+
+.job-meta {
+    color: #3f5d70;
+    font-size: 0.95rem;
+}
+
+.job-ref {
+    color: #075481;
+    font-weight: bold;
+}
+
+/* ---------- Apply page ---------- */
+.apply-page fieldset {
+    background: var(--panel);
+    color: #17344b;
+    border-left: 4px solid #159dd1;
+}
+
+.required-star {
+    color: #d00000;
+    font-weight: bold;
+}
+
+/* Form layout: CSS Grid, two columns that collapse to one on mobile */
+.fields-grid,
+.choice-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 24px;
+}
+
+.choice-grid label {
+    font-weight: normal;
+}
+
+.form-actions {
+    display: flex;
+    /* Flexbox row for the buttons */
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- About page ---------- */
+/* Styled student ID: pill badge */
+.student-id {
+    display: inline-block;
+    padding: 2px 10px;
+    background: #d5efff;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.about-page dt {
+    margin-top: 14px;
+    color: #075481;
+    font-weight: bold;
+}
+
+/* Bordered figure for the group photo */
+.about-page figure {
+    max-width: 560px;
+    padding: 15px;
+    border: 3px solid #7dcff2;
+    border-radius: 12px;
+}
+
+.about-page figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+}
+
+/* Fun facts table: zebra stripes (hex colours) and a hover colour */
+.fun-facts tbody tr:nth-child(even) td {
+    background: #e5f4fc;
+}
+
+.fun-facts tbody tr:hover td {
+    background: #ccecff;
+}
+
+/* ---------- Login page ---------- */
+/* Two-panel card: a welcome panel on the left and the login form on the right */
+.login-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 900px;
+    margin: 30px auto;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--cyan);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px #00000059;
+}
+
+.login-welcome {
+    padding: 44px 40px;
+    background:
+        radial-gradient(circle at 15% 15%, #20c9f333, transparent 45%),
+        linear-gradient(150deg, #06476c, #073653 55%, #041a2c);
+}
+
+.login-welcome h2 {
+    color: white;
+    font-size: 2rem;
+}
+
+.login-welcome ul {
+    padding-left: 20px;
+    color: var(--light-blue);
+}
+
+.login-welcome li {
+    margin: 8px 0;
+}
+
+.login-badge {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 4px 14px;
+    background: #20c9f326;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.login-form {
+    padding: 44px 40px;
+    background: var(--panel);
+    color: var(--dark-text);
+}
+
+.login-form h3 {
+    margin-top: 0;
+    color: #083d62;
+    font-size: 1.5rem;
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+.form-row label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.login-form input[type="submit"] {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.login-note {
+    margin-top: 18px;
+    color: #3f5d70;
+    font-size: 0.9rem;
+}
+
+/* ---------- Manage page ---------- */
+.manager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Summary tiles: total number of applications and how many have each status */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stats li {
+    padding: 16px;
+    background: white;
+    border: 1px solid #b2d9ef;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stats strong {
+    display: block;
+    color: #075481;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Filter form: fields side by side in a grid */
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 20px;
+    margin-bottom: 18px;
+}
+
+.filter-grid label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* A minimum width stops the columns being squashed; the table scrolls sideways on small screens */
+.manage-table {
+    min-width: 1000px;
+}
+
+.manage-table td,
+.manage-table th {
+    padding: 10px;
+    font-size: 0.95rem;
+    vertical-align: top;
+}
+
+.manage-table th a {
+    color: white;
+}
+
+/* Inline forms inside the table (change status / delete one) */
+.row-form {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 6px;
+}
+
+.row-form select {
+    width: auto;
+    padding: 6px;
+}
+
+/* Status badges: colour plus the word itself, so colour is never the only clue */
+.badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.badge-new {
+    background: #dbeafe;
+    color: #0b4a8b;
+}
+
+.badge-current {
+    background: #fff1c7;
+    color: #6b4200;
+}
+
+.badge-final {
+    background: #d8f5e3;
+    color: #125c31;
+}
+
+.badge-open {
+    background: #d8f5e3;
+    color: #125c31;
+}
+.badge-limited {
+    background: #fff1c7;
+    color: #6b4200;
+}
+.badge-closed {
+    background: #e6e6e6;
+    color: #3a3a3a;
+}
+
+.job-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 20px;
+}
+.job-form-grid label,
+.job-lists label {
+    display: block;
+    font-weight: 700;
+}
+.job-lists textarea {
+    width: 100%;
+    min-height: 110px;
+}
+
+/* Danger zone box for deleting all applications for a job */
+.danger-zone {
+    padding: 18px;
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    background: #fff5f6;
+}
+
+.danger-zone h3 {
+    margin-top: 0;
+    color: #7a0016;
+}
+
+.inline-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.inline-fields select {
+    width: auto;
+}
+
+/* Hides text visually but keeps it for screen readers (used for labels inside the table) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 30px 20px;
+    background: #020c16;
+    border-top: 3px solid var(--cyan);
+    text-align: center;
+    color: #c5e4f2;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+.social a {
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+/* ---------- Accessibility ---------- */
+/* Skip link: hidden off-screen until a keyboard user tabs to it */
+.skip-link {
+    position: absolute;
+    top: -70px;
+    left: 10px;
+    z-index: 100;
+    padding: 10px 15px;
+    background: white;
+    color: #031827;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* Visible keyboard focus (yellow ring works on the dark areas) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #ffd166;
+    outline-offset: 3px;
+}
+
+/* Dark focus ring inside light panels, because yellow is hard to see on light blue */
+.inner :focus-visible,
+.login-form :focus-visible {
+    outline-color: #0b3d62;
+}
+
+/* ---------- Responsive layout ---------- */
+/* Tablet: stack the header, hero, login card and jobs aside */
+@media (max-width: 850px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-title {
+        margin: 0;
+    }
+
+    /* In a stacked header the logo must not keep its 220px flex size (it would become a tall gap) */
+    .logo-link {
+        flex: none;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    .intro-layout,
+    .login-card {
+        grid-template-columns: 1fr;
+    }
+
+    .jobs-page aside {
+        float: none;
+        width: 100%;
+        margin: 0 0 20px;
+    }
+
+    .stats,
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phone: tighter spacing, single-column forms, stacked search */
+@media (max-width: 600px) {
+    main {
+        padding: 20px 12px;
+    }
+
+    main>section {
+        padding: 20px;
+    }
+
+    .inner,
+    .login-welcome,
+    .login-form {
+        padding: 20px;
+    }
+
+    h2,
+    .hero h2 {
+        font-size: 1.6rem;
+    }
+
+    .logo-link,
+    .brand-logo {
+        width: 180px;
+    }
+
+    .search-row,
+    .feature-strip {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-row {
+        align-items: stretch;
+    }
+
+    .fields-grid,
+    .choice-grid,
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}

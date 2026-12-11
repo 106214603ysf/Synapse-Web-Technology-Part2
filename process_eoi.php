@@ -8,7 +8,7 @@ description: Checks the application from apply.php on the server (real open job,
              that matches the state, age 15 to 80, and more), creates the eoi table if it does not exist,
              saves the application and shows the new EOInumber. If anything is wrong, it sends the user
              back to apply.php with a list of what to fix. Cannot be opened directly.
-sources: Claude was used as a helping tool. The team reviewed and tested all work.
+sources: Claude was used as a helping tool.
 */
 
 session_start();  // used to send error messages and typed answers back to apply.php
@@ -265,7 +265,7 @@ $credits = "";
     <meta name="description" content="Application result for Synapse Digital Health.">
     <meta name="author" content="Synapse group, COS10026">
     <title>Application Result | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">

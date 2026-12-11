@@ -6,7 +6,7 @@ created: November 2026
 last modified: December 2026
 description: Changes the status of one EOI (New, Current or Final), then goes back to manage.php with a
              message. Manager only, and only works when sent from the form on manage.php.
-sources: ChatGPT was used as a helping tool; The team reviewed and tested all work.
+sources: Claude was used as a helping tool.
 */
 
 session_start();

@@ -7,7 +7,7 @@ last modified: December 2026
 description: HR manager login. Checks the username and password against the users table (passwords are
              stored as hashes). After 3 wrong attempts, logging in is blocked for 5 minutes.
              A manager who is already logged in is sent straight to manage.php.
-sources: ChatGPT was used as a helping tool; the team reviewed and tested all work.
+sources: Claude was used as a helping tool.
 */
 
 session_start();
@@ -106,7 +106,7 @@ $credits = "";
     <meta name="description" content="Secure login for Synapse HR managers.">
     <meta name="author" content="Synapse group, COS10026">
     <title>Staff Login | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">

@@ -6,7 +6,7 @@ created: October 2026
 last modified: December 2026
 description: About page. Group details (nested list), member contributions for Project 1 and 2 and member
              quotes (loaded from the about and languages tables), group photo and fun facts table.
-sources: Quotes chosen by each member. Group photo taken by the team. ChatGPT was used as a helping tool; the team reviewed and tested all work.
+sources: Quotes chosen by each member. Group photo taken by the team. Claude was used as a helping tool.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site
@@ -30,8 +30,8 @@ if ($conn) {
 // Values used by header.inc, nav.inc and footer.inc
 $page = "about";
 $heading = "About Synapse";
-$credits = "Credits: group photo taken by the team; logo created by Abrar Salahuddin using GIMP. ChatGPT and Claude
-            were used as supporting tools for code review and styling. The student team reviewed and tested all work.";
+$credits = "Credits: group photo taken by the team; logo created by Abrar Salahuddin using GIMP. Claude
+            was used as a helping tool.";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -44,7 +44,7 @@ $credits = "Credits: group photo taken by the team; logo created by Abrar Salahu
     <meta name="keywords" content="Synapse, about us, team, group members, COS10026">
     <meta name="author" content="Synapse group, COS10026">
     <title>About Us | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">

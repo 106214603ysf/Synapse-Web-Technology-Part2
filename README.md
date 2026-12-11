@@ -57,7 +57,7 @@ primary key, and no field depends on another non-key field. Foreign keys link th
 
 ## Application checks (`process_eoi.php`)
 Every check is done on the server (browser validation is turned off). An application is only saved if:
-- the job reference is 5 letters or numbers, belongs to a **real job** in the `jobs` table, and that job's closing date has not passed
+- the job reference is 5 letters or numbers, belongs to a **real job** in the `jobs` table, that job is not Closed, and its closing date has not passed
 - first name is letters only and last name is letters or spaces, each up to 20 characters
 - date of birth is a real date in dd/mm/yyyy format and the applicant is 15 to 80 years old
 - gender is Male or Female
@@ -96,7 +96,7 @@ all closing on 2 February 2027, and four sample applications so the manager page
 - The session is kept on every page, so a manager stays logged in while browsing until they log out
 
 ## Improvements after Part 1 feedback
-- **Innovation:** a live chat assistant (Tawk.to) on every page and a link to our Instagram account (@synapsedigitalhealth) in the footer
+- **Innovation:** a live chat assistant (Tawk.to) on every page, a link to our Instagram account (@synapsedigitalhealth) in the footer, and a Manage Jobs page (`manage_jobs.php`) where a jobs admin adds, edits, closes and deletes jobs without changing any code
 - **Apply page:** email checked with a regular expression on the server, plus extra checks so only real information is saved (see below)
 - **Jobs page:** a short description of each job at the top
 - **CSS:** background graphic in `styles/images/`, stylesheet moved into the `styles/` folder
@@ -117,4 +117,4 @@ Amani Aly (106212283), Abdullah Maithalouni (106194323), Youssof Hussein (106214
 - Background wave graphic (`styles/images/waves.svg`): designed by the Synapse group.
 - Live chat: Tawk.to (https://www.tawk.to/).
 - Fonts: Inter from Google Fonts.
-- ChatGPT and Claude were used as supporting tools for code review, simplifying the code and styling. The student team reviewed and tested all work.
+- Claude was used as a helping tool.

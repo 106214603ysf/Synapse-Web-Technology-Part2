@@ -1,6 +1,21 @@
 <?php
+/*
+filename: manage_jobs.php
+author: Abdullah Maithalouni
+created: December 2026
+last modified: December 2026
+description: Jobs admin page (innovation). A staff member with the "jobs" role can add a new job, edit a job,
+             change its availability (Open, Limited spaces, Closed) and delete a job that has no applications.
+             Every change is saved in the jobs and job_list_items tables, so the Home, Jobs, Search and Apply
+             pages update automatically. Closed jobs are hidden from the public pages.
+             All input is checked on the server and every query uses a prepared statement.
+sources: Claude was used as a helping tool.
+*/
+
 session_start();
 
+// 1. Access control: only a logged-in user with the "jobs" role can use this page.
+//    Not logged in -> login page. Logged in as HR -> the applications page (manage.php).
 if (!isset($_SESSION["username"])) {
     header("Location: login.php");
     exit();
@@ -12,16 +27,21 @@ if (!isset($_SESSION["role"]) || $_SESSION["role"] != "jobs") {
 
 require_once "settings.php";
 
+// 2. Allowed values, starting values and the message passed between page loads
+
+// The only values allowed for availability and type of work
 $statuses = ["Open", "Limited spaces", "Closed"];
 $work_types = ["Full-time", "Part-time", "Contract", "Casual"];
 
 $errors = [];
 $error = "";
 
+// A success or error message saved before the last redirect. Read it, then clear it so it shows once.
 $message = $_SESSION["jobs_message"] ?? "";
 $message_type = $_SESSION["jobs_message_type"] ?? "success";
 unset($_SESSION["jobs_message"], $_SESSION["jobs_message_type"]);
 
+// The add/edit form starts empty (or is filled in below when editing or after an error)
 $form = [
     "job_ref" => "",
     "title" => "",
@@ -39,6 +59,7 @@ $form = [
 ];
 $editing = false;
 
+// Turns the text from a textarea into a list, one item per line, skipping empty lines
 function lines_to_list($text)
 {
     $items = [];
@@ -52,6 +73,8 @@ function lines_to_list($text)
     return $items;
 }
 
+// Saves a job's responsibilities and requirements in job_list_items (one row per item).
+// The old items are deleted first, so editing a job replaces its lists.
 function save_lists($conn, $job_ref, $form)
 {
     $stmt = mysqli_prepare($conn, "DELETE FROM job_list_items WHERE job_ref = ?");
@@ -69,6 +92,7 @@ function save_lists($conn, $job_ref, $form)
     mysqli_stmt_close($insert);
 }
 
+// 3. Handle the forms. A hidden "action" field says which form was sent: add, edit, status or delete.
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $action = $_POST["action"] ?? "";
@@ -78,6 +102,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } elseif ($action == "add" || $action == "edit") {
 
+        // 3a. Add or edit a job: read and trim every field (the output is escaped with htmlspecialchars when shown)
         foreach ($form as $key => $value) {
             $form[$key] = trim($_POST[$key] ?? "");
         }
@@ -86,6 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $editing = true;
         }
 
+        // Server-side validation: every problem is added to $errors
         if (!preg_match("/^[A-Z0-9]{5}$/", $form["job_ref"])) {
             $errors[] = "The job reference must be exactly 5 letters or numbers, like FE004.";
         }
@@ -109,8 +135,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (!in_array($form["employment"], $work_types)) {
             $errors[] = "Choose the type of work.";
         }
-        if (!preg_match("/^(\d{4})-(\d{2})-(\d{2})$/", $form["closing_date"], $parts) || !checkdate($parts[2], $parts[3], $parts[1])) {
-            $errors[] = "Choose a valid closing date.";
+        // Closing date in dd/mm/yyyy (the same format as the apply form), and a real date.
+        // MySQL stores dates as yyyy-mm-dd, so it is converted into $closing_for_db.
+        $closing_for_db = "";
+        if (!preg_match("/^(\d{2})\/(\d{2})\/(\d{4})$/", $form["closing_date"], $parts) || !checkdate($parts[2], $parts[1], $parts[3])) {
+            $errors[] = "Enter a real closing date in dd/mm/yyyy format.";
+        } else {
+            $closing_for_db = $parts[3] . "-" . $parts[2] . "-" . $parts[1];
         }
         if (!in_array($form["status"], $statuses)) {
             $errors[] = "Choose the availability.";
@@ -130,6 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $errors[] = "Add at least one essential requirement.";
         }
 
+        // Check the reference: a new job needs an unused reference, an edited job must still exist
         if (count($errors) == 0) {
             $stmt = mysqli_prepare($conn, "SELECT job_ref FROM jobs WHERE job_ref = ?");
             mysqli_stmt_bind_param($stmt, "s", $form["job_ref"]);
@@ -145,6 +177,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
 
+        // Everything is valid: save the job with a prepared statement, then save its lists
         if (count($errors) == 0) {
             $min = (int) $form["salary_min"];
             $max = (int) $form["salary_max"];
@@ -153,14 +186,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $stmt = mysqli_prepare($conn, "INSERT INTO jobs (job_ref, title, description, salary_min, salary_max, reports_to, location, employment, closing_date, status)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
                 mysqli_stmt_bind_param($stmt, "sssiisssss", $form["job_ref"], $form["title"], $form["description"], $min, $max,
-                    $form["reports_to"], $form["location"], $form["employment"], $form["closing_date"], $form["status"]);
+                    $form["reports_to"], $form["location"], $form["employment"], $closing_for_db, $form["status"]);
             } else {
                 $stmt = mysqli_prepare($conn, "UPDATE jobs SET title = ?, description = ?, salary_min = ?, salary_max = ?, reports_to = ?,
                     location = ?, employment = ?, closing_date = ?, status = ? WHERE job_ref = ?");
                 mysqli_stmt_bind_param($stmt, "ssiissssss", $form["title"], $form["description"], $min, $max, $form["reports_to"],
-                    $form["location"], $form["employment"], $form["closing_date"], $form["status"], $form["job_ref"]);
+                    $form["location"], $form["employment"], $closing_for_db, $form["status"], $form["job_ref"]);
             }
 
+            // On success: save a message and redirect (Post/Redirect/Get, so a refresh does not send the form again)
             if (mysqli_stmt_execute($stmt)) {
                 save_lists($conn, $form["job_ref"], $form);
                 if ($action == "add") {
@@ -180,6 +214,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
     } elseif ($action == "status") {
+        // 3b. Change a job's availability (Open, Limited spaces, Closed)
         $ref = strtoupper(trim($_POST["job_ref"] ?? ""));
         $new_status = $_POST["status"] ?? "";
 
@@ -203,6 +238,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
 
     } elseif ($action == "delete") {
+        // 3c. Delete a job. A job with applications cannot be deleted (the eoi table points to it),
+        //     so the admin is asked to set it to Closed instead. Its list items are removed automatically
+        //     (ON DELETE CASCADE in job_list_items).
         $ref = strtoupper(trim($_POST["job_ref"] ?? ""));
 
         if (!preg_match("/^[A-Z0-9]{5}$/", $ref)) {
@@ -239,6 +277,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
+// 4. Edit link (manage_jobs.php?edit=FE001): load that job and its lists into the form
 if ($_SERVER["REQUEST_METHOD"] != "POST" && isset($_GET["edit"]) && $conn) {
     $ref = strtoupper(trim($_GET["edit"]));
     $stmt = mysqli_prepare($conn, "SELECT * FROM jobs WHERE job_ref = ?");
@@ -266,12 +305,16 @@ if ($_SERVER["REQUEST_METHOD"] != "POST" && isset($_GET["edit"]) && $conn) {
         $form["responsibility"] = implode("\n", $lists["responsibility"]);
         $form["essential"] = implode("\n", $lists["essential"]);
         $form["preferable"] = implode("\n", $lists["preferable"]);
+        // The database date (yyyy-mm-dd) is shown as dd/mm/yyyy in the form
+        $form["closing_date"] = date("d/m/Y", strtotime($job["closing_date"]));
     } else {
         $message = "There is no job with the reference " . $ref . ".";
         $message_type = "error";
     }
 }
 
+// 5. Load every job (closed ones too) with its number of applications, for the table and the counters.
+//    LEFT JOIN keeps jobs that have no applications; COUNT counts each job's rows in eoi.
 $jobs = [];
 $counts = ["Open" => 0, "Limited spaces" => 0, "Closed" => 0];
 if ($conn) {
@@ -288,13 +331,14 @@ if ($conn) {
             }
         }
     } else {
-        $error = "The jobs could not be loaded. Did you run jobs_admin_update.sql in phpMyAdmin?";
+        $error = "The jobs could not be loaded. Please import synapse_db.sql in phpMyAdmin.";
     }
     mysqli_close($conn);
 } elseif ($error == "") {
     $error = "Cannot connect to the database right now. Please try again later.";
 }
 
+// Picks the CSS badge colour for an availability (green Open, yellow Limited spaces, grey Closed)
 function status_class($status)
 {
     if ($status == "Limited spaces") {
@@ -303,6 +347,7 @@ function status_class($status)
     return "badge-" . strtolower($status);
 }
 
+// Values used by header.inc, nav.inc and footer.inc
 $page = "manage";
 $heading = "Manage Jobs";
 $credits = "";
@@ -317,6 +362,7 @@ $credits = "";
     <meta name="author" content="Synapse group, COS10026">
     <title>Manage Jobs | Synapse Digital Health</title>
     <link rel="stylesheet" href="styles/style.css?v=4">
+    <!-- Inter font from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
@@ -329,6 +375,7 @@ $credits = "";
 
     <main id="main-content">
 
+        <!-- Dashboard: welcome, log out, messages and the job counters -->
         <section aria-labelledby="dashboard-heading">
             <div class="manager-bar">
                 <h2 id="dashboard-heading">Welcome, <?php echo htmlspecialchars($_SESSION["username"]); ?></h2>
@@ -352,6 +399,7 @@ $credits = "";
             </div>
         </section>
 
+        <!-- Table of every job. Each row has: change availability, edit, delete -->
         <section aria-labelledby="jobs-heading">
             <h2 id="jobs-heading">All Jobs (<?php echo count($jobs); ?>)</h2>
             <div class="inner">
@@ -411,6 +459,7 @@ $credits = "";
             </div>
         </section>
 
+        <!-- Add / edit form. novalidate: every check is done on the server (step 3a above) -->
         <section aria-labelledby="job-form-heading">
             <h2 id="job-form-heading"><?php echo $editing ? "Edit Job " . htmlspecialchars($form["job_ref"]) : "Add a New Job"; ?></h2>
             <div class="inner">
@@ -425,7 +474,7 @@ $credits = "";
                     </div>
                 <?php } ?>
 
-                <form method="post" action="manage_jobs.php" novalidate="novalidate">
+                <form method="post" action="manage_jobs.php" novalidate>
                     <input type="hidden" name="action" value="<?php echo $editing ? "edit" : "add"; ?>">
 
                     <div class="job-form-grid">
@@ -468,8 +517,8 @@ $credits = "";
                             </select>
                         </div>
                         <div>
-                            <label for="closing_date">Closing date</label>
-                            <input type="date" id="closing_date" name="closing_date" value="<?php echo htmlspecialchars($form["closing_date"]); ?>">
+                            <label for="closing_date">Closing date (dd/mm/yyyy)</label>
+                            <input type="text" id="closing_date" name="closing_date" placeholder="dd/mm/yyyy" value="<?php echo htmlspecialchars($form["closing_date"]); ?>">
                         </div>
                         <div>
                             <label for="status">Availability</label>

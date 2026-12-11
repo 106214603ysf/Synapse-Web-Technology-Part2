@@ -6,7 +6,7 @@ created: December 2026
 last modified: December 2026
 description: Job search page. Looks the keyword up in the jobs table (title, reference, description) and
              in job_list_items (responsibilities and requirements), and shows the matching jobs.
-sources: ChatGPT was used as a helping tool; The team reviewed and tested all work.
+sources: Claude was used as a helping tool.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site
@@ -67,7 +67,7 @@ $credits = "";
     <meta name="keywords" content="Synapse, search jobs, front-end web developer, UX designer, healthcare technology">
     <meta name="author" content="Synapse group, COS10026">
     <title>Search Jobs | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">

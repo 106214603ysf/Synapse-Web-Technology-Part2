@@ -7,7 +7,7 @@ last modified: December 2026
 description: HR manager page (login required). Lets the manager list all EOIs, list them by job reference,
              by first name, last name or both, and by status, choose a sort field, change an EOI's status
              and delete all EOIs for a job reference.
-sources: ChatGPT was used as a helping tool; the team reviewed and tested all work.
+sources: Claude was used as a helping tool.
 */
 
 session_start();
@@ -157,7 +157,7 @@ $credits = "";
     <meta name="description" content="HR manager page for viewing and managing expressions of interest.">
     <meta name="author" content="Synapse group, COS10026">
     <title>Manage Applications | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">

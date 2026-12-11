@@ -7,7 +7,7 @@ last modified: December 2026
 description: Job application form. Sends the answers to process_eoi.php, which checks everything on the
              server. Browser validation is turned off (novalidate) as the assignment requires.
              If there were mistakes, this page shows them and keeps what the user already typed.
-sources: Logo created by Abrar Salahuddin using GIMP. ChatGPT was used for code review as a helping tool; the team reviewed and tested all work.
+sources: Logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool.
 */
 
 session_start();  // used to bring back error messages and typed answers from process_eoi.php
@@ -45,8 +45,7 @@ function old($field)
 // Values used by header.inc, nav.inc and footer.inc
 $page = "apply";
 $heading = "Apply at Synapse";
-$credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Claude were used as supporting tools
-            for code review and converting the form to PHP. The student team reviewed and tested all work.";
+$credits = "Credits: logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool.";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -58,7 +57,7 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
     <meta name="keywords" content="Synapse, apply, job application, healthcare technology jobs">
     <meta name="author" content="Synapse group, COS10026">
     <title>Apply | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">

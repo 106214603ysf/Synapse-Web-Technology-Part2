@@ -7,7 +7,7 @@ last modified: December 2026
 description: Jobs page. Every job and all its details are loaded from the database (jobs table, plus the
              job_list_items table for responsibilities and requirements). Shows a short
              summary of each job at the top, then the full description of each job, with a search bar.
-sources: Job content written by the team. ChatGPT was used as a helping tool; the team reviewed and tested all work.
+sources: Job content written by the team. Claude was used as a helping tool.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site
@@ -45,8 +45,7 @@ if (!$conn) {
 // Values used by header.inc, nav.inc and footer.inc
 $page = "jobs";
 $heading = "Careers at Synapse";
-$credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Claude were used as supporting tools
-            for code review and styling. The student team reviewed and tested all work.";
+$credits = "Credits: logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool.";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -55,12 +54,12 @@ $credits = "Credits: logo created by Abrar Salahuddin using GIMP. ChatGPT and Cl
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Open roles at Synapse Digital Health, including front-end web developer and UX designer positions.">
+        content="Open roles at Synapse Digital Health, including front-end web developer, UX designer and health data analyst positions.">
     <meta name="keywords"
-        content="Synapse, jobs, front-end web developer, UX designer, healthcare technology, Melbourne">
+        content="Synapse, jobs, front-end web developer, UX designer, health data analyst, healthcare technology, Melbourne">
     <meta name="author" content="Synapse group, COS10026">
     <title>Jobs | Synapse Digital Health</title>
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
