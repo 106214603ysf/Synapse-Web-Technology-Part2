@@ -6,7 +6,7 @@ created: December 2026
 last modified: December 2026
 description: Job search page. Looks the keyword up in the jobs table (title, reference, description) and
              in job_list_items (responsibilities and requirements), and shows the matching jobs.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site

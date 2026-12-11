@@ -7,7 +7,7 @@ last modified: December 2026
 description: Job application form. Sends the answers to process_eoi.php, which checks everything on the
              server. Browser validation is turned off (novalidate) as the assignment requires.
              If there were mistakes, this page shows them and keeps what the user already typed.
-sources: Logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool.
+sources: Logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();  // used to bring back error messages and typed answers from process_eoi.php

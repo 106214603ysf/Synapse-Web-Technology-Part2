@@ -8,7 +8,7 @@ description: Home page for Synapse Digital Health (G01): company introduction, j
              vacancies table that is loaded from the jobs table in the database.
 sources: Hero photo "Close up of a Doctor Writing" by Gustavo Fring on Pexels (free licence):
          https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/. Logo created by Abrar Salahuddin
-         using GIMP. Claude was used as a helping tool.
+         using GIMP. Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site

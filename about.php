@@ -6,7 +6,7 @@ created: October 2026
 last modified: December 2026
 description: About page. Group details (nested list), member contributions for Project 1 and 2 and member
              quotes (loaded from the about and languages tables), group photo and fun facts table.
-sources: Quotes chosen by each member. Group photo taken by the team. Claude was used as a helping tool.
+sources: Quotes chosen by each member. Group photo taken by the team. Claude was used as a helping ; the team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site

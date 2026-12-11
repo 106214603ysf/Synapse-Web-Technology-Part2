@@ -117,4 +117,4 @@ Amani Aly (106212283), Abdullah Maithalouni (106194323), Youssof Hussein (106214
 - Background wave graphic (`styles/images/waves.svg`): designed by the Synapse group.
 - Live chat: Tawk.to (https://www.tawk.to/).
 - Fonts: Inter from Google Fonts.
-- Claude was used as a helping tool.
+- Claude was used as a helping tool; the team reviewed and tested all work.

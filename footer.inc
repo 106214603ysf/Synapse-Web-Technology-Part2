@@ -6,7 +6,7 @@ created: November 2026
 last modified: December 2026
 description: Shared footer: Acknowledgement of Country, project links (Jira, GitHub, live site, email), staff links
              that change when logged in, Instagram link, credits ($credits) and the Tawk.to live chat.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 ?>
     <!-- Footer (shared by every page): Acknowledgement of Country, project links, social media and credits -->

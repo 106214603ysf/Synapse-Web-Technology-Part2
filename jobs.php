@@ -7,7 +7,7 @@ last modified: December 2026
 description: Jobs page. Every job and all its details are loaded from the database (jobs table, plus the
              job_list_items table for responsibilities and requirements). Shows a short
              summary of each job at the top, then the full description of each job, with a search bar.
-sources: Job content written by the team. Claude was used as a helping tool.
+sources: Job content written by the team. Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();              // keeps a logged-in manager logged in while they browse the site

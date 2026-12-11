@@ -9,7 +9,7 @@ description: Jobs admin page (innovation). A staff member with the "jobs" role c
              Every change is saved in the jobs and job_list_items tables, so the Home, Jobs, Search and Apply
              pages update automatically. Closed jobs are hidden from the public pages.
              All input is checked on the server and every query uses a prepared statement.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();

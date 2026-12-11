@@ -6,7 +6,7 @@ created: November 2026
 last modified: December 2026
 description: Shared main menu. $page marks the current page with aria-current. When someone is logged in, a Manage link
              (HR) or Manage Jobs link (jobs admin) is added, so the session is kept while browsing.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 ?>
         <!-- Main menu (shared by every page). aria-current marks the page the user is on. -->

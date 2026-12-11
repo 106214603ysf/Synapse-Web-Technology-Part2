@@ -7,7 +7,7 @@ description: Shared stylesheet for every page of the Synapse website. Part 1 (HT
              the same file so both versions look the same; the login and manage rules are only used by Part 2.
              Pages link it as style.css?v=3 so browsers load the newest version instead of an old saved copy.
 sources: The background wave graphic (styles/images/waves.svg) was designed by the Synapse group.
-         Claude was used as a helping tool.
+         Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 /* ---------- Colour variables (:root) so the palette is changed in one place ---------- */

@@ -5,7 +5,7 @@ author: Abdullah Maithalouni
 created: November 2026
 last modified: December 2026
 description: Shared page header: logo (links to the home page), the page heading from $heading, the slogan, and the menu (nav.inc).
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 ?>
     <!-- Header (shared by every page): logo, page heading, slogan and the main menu -->

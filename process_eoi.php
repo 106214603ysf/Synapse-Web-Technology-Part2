@@ -8,7 +8,7 @@ description: Checks the application from apply.php on the server (real open job,
              that matches the state, age 15 to 80, and more), creates the eoi table if it does not exist,
              saves the application and shows the new EOInumber. If anything is wrong, it sends the user
              back to apply.php with a list of what to fix. Cannot be opened directly.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();  // used to send error messages and typed answers back to apply.php

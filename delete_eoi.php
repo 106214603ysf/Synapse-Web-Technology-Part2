@@ -7,7 +7,7 @@ last modified: December 2026
 description: Deletes all EOIs for one job reference (the manager must tick the confirm box first), or one
              single EOI. Then goes back to manage.php with a message. Manager only, and only works when
              sent from a form on manage.php.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();

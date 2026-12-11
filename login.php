@@ -7,7 +7,7 @@ last modified: December 2026
 description: HR manager login. Checks the username and password against the users table (passwords are
              stored as hashes). After 3 wrong attempts, logging in is blocked for 5 minutes.
              A manager who is already logged in is sent straight to manage.php.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();

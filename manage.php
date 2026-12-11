@@ -7,7 +7,7 @@ last modified: December 2026
 description: HR manager page (login required). Lets the manager list all EOIs, list them by job reference,
              by first name, last name or both, and by status, choose a sort field, change an EOI's status
              and delete all EOIs for a job reference.
-sources: Claude was used as a helping tool.
+sources: Claude was used as a helping tool; the team reviewed and tested all work.
 */
 
 session_start();
