@@ -45,7 +45,7 @@ if (!$conn) {
 // Values used by header.inc, nav.inc and footer.inc
 $page = "jobs";
 $heading = "Careers at Synapse";
-$credits = "Credits: logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool.";
+$credits = "Credits: logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool; the team reviewed and tested all work.";
 ?>
 <!DOCTYPE html>
 <html lang="en">

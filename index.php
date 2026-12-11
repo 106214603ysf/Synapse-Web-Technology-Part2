@@ -33,7 +33,7 @@ if ($conn) {
 $page = "home";
 $heading = "Synapse Digital Health";
 $credits = 'Credits: hero photo by <a href="https://www.pexels.com/photo/close-up-of-a-doctor-writing-6285374/">Gustavo Fring on Pexels</a>;
-            logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool.';
+            logo created by Abrar Salahuddin using GIMP. Claude was used as a helping tool; the team reviewed and tested all work.';
 ?>
 <!DOCTYPE html>
 <html lang="en">

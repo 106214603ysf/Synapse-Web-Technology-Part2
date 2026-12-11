@@ -31,7 +31,7 @@ if ($conn) {
 $page = "about";
 $heading = "About Synapse";
 $credits = "Credits: group photo taken by the team; logo created by Abrar Salahuddin using GIMP. Claude
-            was used as a helping tool.";
+            was used as a helping tool; the team reviewed and tested all work.";
 ?>
 <!DOCTYPE html>
 <html lang="en">
